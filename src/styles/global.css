@@ -204,10 +204,16 @@ html.menu-open body {
   overflow: hidden;
 }
 
-/* Accordion plus icon: rotates to a cross when open (see src/scripts/disclosure.ts) */
-[aria-expanded='true'] > .disclosure-icon,
-[aria-expanded='true'] .disclosure-icon {
-  transform: rotate(45deg);
+/* Accordion plus icon: the vertical line turns flat when open, so the plus becomes a minus
+   (see src/scripts/disclosure.ts) */
+.disclosure-icon .icon-v {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[aria-expanded='true'] > .disclosure-icon .icon-v,
+[aria-expanded='true'] .disclosure-icon .icon-v {
+  transform: rotate(90deg);
 }
 
 /* ==========================================================================
@@ -221,7 +227,7 @@ html.menu-open body {
   --ease-mask: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.motion .disclosure-icon {
+.motion .disclosure-icon .icon-v {
   transition: transform 0.5s var(--ease-out);
 }
 
