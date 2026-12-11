@@ -363,11 +363,38 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
       font-size: calc(14 * var(--u));
     }
 
-    /* No bar background on mobile: the logo and buttons sit over the page.
+    /* No solid bar on mobile. Once the page scrolls under the header, a soft
+       white fade sits behind the logo and buttons so they stay readable.
        The bar is only filled while the menu is open. */
     .site-header[data-state='solid'],
     .site-header[data-state='split'] {
       background: transparent;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: calc(100% + calc(24 * var(--u)));
+      background: linear-gradient(180deg, var(--base) 0%, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .motion .site-header::before {
+      transition: opacity 0.3s ease;
+    }
+
+    .site-header[data-state='solid']::before,
+    .site-header[data-state='split']::before {
+      opacity: 1;
+    }
+
+    .site-header.is-menu-open::before {
+      display: none;
     }
 
     .site-header.is-menu-open .cta {
