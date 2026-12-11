@@ -253,7 +253,7 @@ const panelId = `${id}-panel`;
     const captions = Array.from(facility.querySelectorAll<HTMLElement>('[data-pane]')).filter((el) => !boxPanes.includes(el));
     let running: Animation | null = null;
 
-    buttons.forEach((button, n) => {
+    buttons.forEach((button) => {
       button.addEventListener('click', async () => {
         const view = button.dataset.view;
         if (button.getAttribute('aria-pressed') === 'true') return;
@@ -271,7 +271,7 @@ const panelId = `${id}-panel`;
           img.loading = 'eager';
           await img.decode().catch(() => undefined);
         }
-        const animation = maskIn(next, n === 0 ? 'left' : 'right');
+        const animation = maskIn(next);
         running = animation;
         const done = () => {
           next.style.removeProperty('z-index');

@@ -183,7 +183,6 @@ const others = catalog.filter((c) => c.key !== product);
       thumb.addEventListener('click', async () => {
         if (n === current) return;
         running?.finish();
-        const from = n > current ? 'right' : 'left';
         const prev = slides[current];
         const next = slides[n];
         current = n;
@@ -202,7 +201,7 @@ const others = catalog.filter((c) => c.key !== product);
         prev.removeAttribute('data-current');
         next.setAttribute('data-current', '');
 
-        const animation = maskIn(next, from);
+        const animation = maskIn(next);
         running = animation;
         const done = () => {
           prev.removeAttribute('data-prev');

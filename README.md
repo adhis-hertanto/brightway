@@ -67,8 +67,8 @@ All motion lives in `src/scripts/motion.ts`, `src/scripts/disclosure.ts` and the
 | Appear on scroll | Text, buttons and images in `main` and the footer | Tagged automatically with `data-reveal`. Add `data-no-reveal` to an element to leave it and its children out. |
 | Hero parallax | Home, About and Certifications heroes | `data-parallax` on the section, with `data-parallax-media`, `data-parallax-content` and `data-parallax-dim` inside it. |
 | Accordions | Every `button[data-disclosure]` | The panel height animates open and closed. |
-| Mask slide | Product gallery thumbnails, Map / Photo switch | `maskIn()` from `motion.ts`. |
-| Button hover | Filled buttons with the `fx-fill` class | A darker fill slides across. Set `--fill-hover` to change its colour. |
+| Mask slide | Product gallery thumbnails, Map / Photo switch | `maskIn()` from `motion.ts`: the new view is revealed from the bottom up. |
+| Button hover | Filled buttons with the `fx-fill` class | A darker fill slides up from the bottom. Set `--fill-hover` to change its colour. |
 
 Heroes are the full height of the viewport (`100svh`), with a minimum height so the content always fits.
 

@@ -255,7 +255,7 @@ html.menu-open body {
   will-change: transform, opacity;
 }
 
-/* Button hover: a darker fill slides in behind the label.
+/* Button hover: a darker fill slides up from the bottom behind the label.
    Set --fill-hover on the button to change the colour. */
 .fx-fill {
   position: relative;
@@ -269,8 +269,8 @@ html.menu-open body {
   inset: 0;
   z-index: -1;
   background: var(--fill-hover, var(--primary-900));
-  transform: scaleX(0);
-  transform-origin: right center;
+  transform: scaleY(0);
+  transform-origin: center top;
 }
 
 .motion .fx-fill::before {
@@ -284,6 +284,6 @@ html.menu-open body {
 
 .fx-fill:hover::before,
 .fx-fill:focus-visible::before {
-  transform: scaleX(1);
-  transform-origin: left center;
+  transform: scaleY(1);
+  transform-origin: center bottom;
 }

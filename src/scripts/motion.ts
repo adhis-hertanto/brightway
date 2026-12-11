@@ -21,16 +21,12 @@ export const reducedMotion = (): boolean =>
 export const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 export const EASE_MASK = 'cubic-bezier(0.77, 0, 0.175, 1)';
 
-/**
- * Reveal an element with a mask that slides across it.
- * `from` is the side the mask opens from.
- */
-export function maskIn(el: HTMLElement, from: 'left' | 'right' = 'right', duration = 800): Animation | null {
+/** Reveal an element with a mask that slides up from the bottom. */
+export function maskIn(el: HTMLElement, duration = 800): Animation | null {
   if (reducedMotion()) return null;
-  const start = from === 'right' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
   const img = el.querySelector('img');
   img?.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: duration + 300, easing: EASE_OUT });
-  return el.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration, easing: EASE_MASK });
+  return el.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration, easing: EASE_MASK });
 }
 
 /* ---------- 1. Appear on scroll ---------- */
