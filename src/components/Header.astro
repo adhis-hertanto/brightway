@@ -46,7 +46,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     <nav class="pill" aria-label="Main">
       <div class="dd" data-dd>
         <button
-          class="pill__link dd__toggle"
+          class="pill__link dd__toggle fx-fill"
           type="button"
           aria-expanded="false"
           aria-controls="products-menu"
@@ -67,8 +67,8 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
           }
         </div>
       </div>
-      <a class="pill__link" href={url(routes.about)} aria-current={cur(section === 'company')}>Company</a>
-      <a class="pill__link" href={url(routes.certifications)} aria-current={cur(section === 'certifications')}>Certifications</a>
+      <a class="pill__link fx-fill" href={url(routes.about)} aria-current={cur(section === 'company')}>Company</a>
+      <a class="pill__link fx-fill" href={url(routes.certifications)} aria-current={cur(section === 'certifications')}>Certifications</a>
     </nav>
 
     <div class="site-header__end">
@@ -194,8 +194,19 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     cursor: pointer;
   }
 
+  /* Hover: the light blue of the current link slides up from the bottom (fx-fill, see global.css) */
+  .pill__link {
+    --fill-hover: var(--primary-100);
+  }
+
   .pill__link:hover {
     color: var(--primary-900);
+  }
+
+  /* Products stays filled while its menu is open */
+  .dd__toggle[aria-expanded='true']::before {
+    transform: scaleY(1);
+    transform-origin: center bottom;
   }
 
   .pill__link[aria-current] {
