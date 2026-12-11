@@ -93,9 +93,26 @@ import { brochurePath, url } from '../lib/site';
   }
 
   @media (max-width: 640px) {
+    /* The intro's children join the page column so the brochure card can sit below the form */
     .contact {
-      gap: calc(40 * var(--u));
+      flex-direction: column;
+      align-items: stretch;
+      gap: calc(32 * var(--u));
       padding: calc(120 * var(--u)) calc(16 * var(--u)) calc(64 * var(--u));
+    }
+
+    .contact__intro {
+      display: contents;
+    }
+
+    .contact > :global(.form) {
+      flex: none;
+      margin-top: calc(8 * var(--u));
+    }
+
+    .brochure {
+      order: 1;
+      margin-top: calc(8 * var(--u));
     }
 
     .contact__title {
