@@ -1,0 +1,867 @@
+---
+/* Home: artboards "Artboard-xgkv" (1440) and "HomeMobile" (390) */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { brochurePath, routes, url } from '../lib/site';
+
+import hero from '../assets/home/hero.jpg';
+import heroMobile from '../assets/home/hero-mobile.jpg';
+import nitrile from '../assets/home/product-nitrile.jpg';
+import latex from '../assets/home/product-latex.jpg';
+import cleanroom from '../assets/home/product-cleanroom.png';
+import neoprene from '../assets/home/product-neoprene.jpg';
+import aboutLab from '../assets/home/about-lab.jpg';
+import inspection from '../assets/shared/cleanroom-inspection.png';
+
+const products = [
+  {
+    n: '01',
+    title: 'Nitrile Gloves',
+    text: 'Our durable gloves give you excellent barrier protection and unmatched quality.',
+    href: routes.nitrile,
+    img: nitrile,
+    alt: 'Dentist in blue gloves holding examination tools',
+    pos: '60% 50%',
+    tone: 'light'
+  },
+  {
+    n: '02',
+    title: 'Latex Gloves',
+    text: 'Our latex gloves provide high tensile strength and elongation for maximum tear resistance.',
+    href: routes.latex,
+    img: latex,
+    alt: 'Gloved hands placing a microchip with tweezers',
+    pos: '30% 50%',
+    tone: 'dark'
+  },
+  {
+    n: '03',
+    title: 'Cleanroom Gloves',
+    text: 'We take pride in our capability of processing latex and nitrile gloves to Class 100 and Class 10.',
+    href: routes.cleanroom,
+    img: cleanroom,
+    alt: 'Gloved hands inspecting a wafer in a cleanroom',
+    pos: '50% 50%',
+    tone: 'light'
+  },
+  {
+    n: '04',
+    title: 'Neoprene Gloves',
+    text: 'Our neoprene gloves give you excellent barrier protection and unmatched quality.',
+    href: routes.neoprene,
+    img: neoprene,
+    alt: 'Green gloved hand turning an industrial valve',
+    pos: '60% 50%',
+    tone: 'dark'
+  }
+];
+---
+
+<BaseLayout title="Brightway Home" section="home" headerMode="overlay">
+  <main>
+    <section class="hero" data-hero>
+      <Img
+        src={hero}
+        mobileSrc={heroMobile}
+        alt="Gloved hands placing a vial into a tray in a laboratory"
+        class="fill-img hero__img"
+        loading="eager"
+      />
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <h1 class="display hero__title">Gloves made to your specification</h1>
+        <div class="hero__row">
+          <p class="hero__text">
+            A culture of hardworking, loyal and enthusiastic staff has collectively allowed us to grow sustainably over the years and consistently achieve greater heights.
+          </p>
+          <a class="hero__cta" href={url(routes.contact)}>
+            <span>Contact Us</span>
+            <span class="arrow-row"><Icon name="arrow" /></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="products__intro">
+        <h2 class="display section-title">Our Products</h2>
+        <p class="products__lede">
+          Our strength is our ability to meet detailed customer specifications and provide a wide range of customisable products in line with the quality requirements and market demands of our customers.
+        </p>
+      </div>
+      <div class="stack">
+        {
+          products.map((p, i) => (
+            <article class:list={['card', `card--${p.tone}`]} style={`--i: ${i}`}>
+              <div class="card__body">
+                <div class="label card__meta">
+                  <span>Products</span>
+                  <span>{p.n} / 04</span>
+                </div>
+                <h3 class="display card__title">{p.title}</h3>
+                <p class="card__text">{p.text}</p>
+                <div class="card__foot">
+                  <a class="card__link" href={url(p.href)}>
+                    <span>Learn more</span>
+                    <Icon name="arrow" />
+                  </a>
+                </div>
+              </div>
+              <div class="card__media">
+                <Img
+                  src={p.img}
+                  alt={p.alt}
+                  class="fill-img"
+                  style={`object-position: ${p.pos}`}
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about__media">
+        <Img
+          src={aboutLab}
+          alt="Laboratory technician in blue gloves using a pipette"
+          class="fill-img"
+          style="object-position: 18% 50%"
+          sizes="(max-width: 640px) 100vw, 50vw"
+        />
+      </div>
+      <div class="about__body">
+        <div class="about__head">
+          <span class="label about__label">02 Company</span>
+          <h2 class="display section-title section-title--md">About Brightway</h2>
+        </div>
+        <div class="stats">
+          <div class="stat stat--lines">
+            <div class="stat__value">52</div>
+            <div class="label stat__label">Lines</div>
+          </div>
+          <div class="stat stat--gloves">
+            <div class="stat__value stat__value--nowrap">340<span class="stat__unit">million</span></div>
+            <div class="label stat__label">Gloves produced per month</div>
+          </div>
+        </div>
+        <div class="about__foot">
+          <p class="about__text">
+            Incorporated in 1988, Brightway Holdings produces a full range of natural and synthetic gloves and markets them globally for medical, industrial and cleanroom applications. Brightway, which commenced its manufacturing operations with 4 production lines in 1991, is located at Batu Belah, Klang, close to Port Klang.
+          </p>
+          <a class="btn-row btn-row--primary about__btn" href={url(routes.about)}>
+            <span>Learn more</span>
+            <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="certs">
+      <div class="certs__panel">
+        <Img src={inspection} alt="Staff in cleanroom suits inspecting gloves" class="fill-img" sizes="100vw" />
+        <div class="certs__shade"></div>
+        <div class="certs__content">
+          <div class="certs__head">
+            <span class="label">03 Certificates</span>
+            <h2 class="display certs__title">Enterprise-ready compliance</h2>
+          </div>
+          <div class="certs__aside">
+            <p class="certs__text">
+              Brightway's quality standards, management systems and exemplary regulatory compliance all contribute to the global success of the company. Our manufacturing plants and the entire manufacturing process are subject to the most stringent quality tests and are regularly checked.
+            </p>
+            <a class="btn-row btn-row--white" href={url(routes.certifications)}>
+              <span>Learn more</span>
+              <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="together">
+      <div class="together__head">
+        <h2 class="display together__title">Interested in working together?</h2>
+      </div>
+      <div class="together__cards">
+        <a class="tcard tcard--blue" href={url(routes.contact)}>
+          <span class="tcard__lead">We'd love to talk about how we can work together. Reach out to us and we'll be in touch shortly.</span>
+          <span class="tcard__action">
+            <span>Contact Us</span>
+            <span class="arrow-row"><Icon name="arrow" /></span>
+          </span>
+        </a>
+        <a class="tcard tcard--pale" href={url(brochurePath)} target="_blank" rel="noopener">
+          <span class="tcard__copy">
+            <span class="tcard__title">Download Brochure</span>
+            <span class="tcard__text">Interested in learning more about us? Download our company brochure here.</span>
+          </span>
+          <span class="tcard__action">
+            <span>Download Now</span>
+            <span class="arrow-row"><Icon name="download" /></span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 780px;
+    overflow: hidden;
+    background: var(--primary-950);
+    color: var(--white);
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(13, 34, 84, 0.88) 0%, rgba(13, 34, 84, 0.55) 40%, rgba(13, 34, 84, 0.05) 68%),
+      linear-gradient(0deg, rgba(13, 34, 84, 0.8) 0%, rgba(13, 34, 84, 0) 45%),
+      linear-gradient(180deg, rgba(13, 34, 84, 0.55) 0%, rgba(13, 34, 84, 0) 22%);
+  }
+
+  .hero__content {
+    box-sizing: border-box;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 220px 32px 32px;
+  }
+
+  .hero__title {
+    max-width: 760px;
+    font-size: clamp(44px, 6.6vw, 96px);
+  }
+
+  .hero__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  .hero__text {
+    max-width: 460px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .hero__cta {
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 100%;
+    min-height: 128px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--primary-700);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 22px;
+  }
+
+  .hero__cta:hover {
+    color: var(--white);
+  }
+
+  .arrow-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ---------- Products (stacked sticky cards) ---------- */
+  .products {
+    padding: 96px 32px;
+  }
+
+  .products__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .section-title {
+    color: var(--ink);
+    font-size: clamp(44px, 6vw, 88px);
+  }
+
+  .section-title--md {
+    font-size: clamp(40px, 5vw, 72px);
+  }
+
+  .products__lede {
+    max-width: 640px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card {
+    box-sizing: border-box;
+    position: sticky;
+    top: calc(96px + var(--i) * 16px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-height: 620px;
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .card--light {
+    --card-ink: var(--primary-900);
+    --card-muted: var(--primary-900);
+    --card-line: rgba(19, 52, 136, 0.2);
+    background: var(--primary-100);
+    color: var(--primary-900);
+  }
+
+  .card--dark {
+    --card-ink: var(--white);
+    --card-muted: var(--primary-200);
+    --card-line: rgba(255, 255, 255, 0.2);
+    background: var(--primary-900);
+    color: var(--white);
+  }
+
+  .card__body {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 64px 0 16px;
+  }
+
+  .card__meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--card-muted);
+  }
+
+  .card__title {
+    margin-top: 64px;
+    font-size: clamp(40px, 5vw, 72px);
+  }
+
+  .card__text {
+    margin: 24px 0 40px;
+    max-width: 520px;
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--card-muted);
+  }
+
+  .card__foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    border-top: 1px solid var(--card-line);
+    color: var(--card-ink);
+    text-decoration: none;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .card__link:hover {
+    color: var(--card-ink);
+  }
+
+  .card--dark .card__link:focus-visible {
+    outline-color: var(--white);
+  }
+
+  .card__media {
+    flex: 1 1 440px;
+    position: relative;
+    min-height: 360px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding: 0 32px 96px;
+  }
+
+  .about__media {
+    flex: 1 1 480px;
+    position: relative;
+    min-height: 820px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .about__body {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .about__head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about__label {
+    color: var(--ink);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .stat {
+    flex: 1 1 240px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    color: var(--ink);
+  }
+
+  .stat__value {
+    font-size: 88px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .stat__value--nowrap {
+    white-space: nowrap;
+  }
+
+  .stat__unit {
+    font-size: 40px;
+    margin-left: 8px;
+  }
+
+  .stat__label {
+    margin-top: 16px;
+  }
+
+  .about__foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 580px;
+  }
+
+  .about__text {
+    color: var(--ink);
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    padding: 0 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 20px;
+  }
+
+  .btn-row--primary {
+    background: var(--primary-700);
+    color: var(--white);
+  }
+
+  .btn-row--primary:hover {
+    color: var(--white);
+  }
+
+  .btn-row--white {
+    background: var(--white);
+    color: var(--primary-900);
+  }
+
+  .about__btn {
+    box-sizing: border-box;
+    width: 440px;
+    max-width: 100%;
+  }
+
+  /* ---------- Certificates ---------- */
+  .certs {
+    padding: 0 32px 96px;
+  }
+
+  .certs__panel {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--primary-950);
+    color: var(--white);
+  }
+
+  .certs__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(13, 34, 84, 0.94) 0%, rgba(13, 34, 84, 0.7) 38%, rgba(13, 34, 84, 0.1) 75%);
+  }
+
+  .certs__content {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+  }
+
+  .certs__head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 720px;
+  }
+
+  .certs__title {
+    font-size: clamp(40px, 6vw, 88px);
+  }
+
+  .certs__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 440px;
+    max-width: 100%;
+  }
+
+  .certs__text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .certs a:focus-visible {
+    outline-color: var(--white);
+  }
+
+  /* ---------- Working together ---------- */
+  .together {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding: 0 32px 96px;
+  }
+
+  .together__head {
+    flex: 1 1 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .together__title {
+    max-width: 640px;
+    color: var(--ink);
+    font-size: clamp(44px, 6.6vw, 96px);
+  }
+
+  .together__cards {
+    flex: 1 1 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tcard {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .tcard--blue {
+    background: var(--primary-700);
+    color: var(--white);
+  }
+
+  .tcard--blue:hover {
+    color: var(--white);
+  }
+
+  .tcard--pale {
+    background: var(--primary-100);
+    color: var(--primary-900);
+  }
+
+  .tcard__lead {
+    max-width: 520px;
+    padding: 8px;
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .tcard__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .tcard__title {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .tcard__text {
+    font-size: 18px;
+    line-height: 28px;
+    max-width: 420px;
+  }
+
+  .tcard__action {
+    box-sizing: border-box;
+    min-height: 128px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 4px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .tcard--blue .tcard__action {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .tcard--pale .tcard__action {
+    background: rgba(19, 52, 136, 0.08);
+  }
+
+  /* ---------- Mobile (HomeMobile, 390px) ---------- */
+  @media (max-width: 640px) {
+    .hero {
+      height: 680px;
+    }
+
+    .hero :global(.hero__img) {
+      object-position: 40% 50%;
+    }
+
+    .hero__shade {
+      background: linear-gradient(
+        180deg,
+        rgba(13, 34, 84, 0.82) 0%,
+        rgba(13, 34, 84, 0.45) 32%,
+        rgba(13, 34, 84, 0.1) 46%,
+        rgba(13, 34, 84, 0.85) 66%,
+        rgba(13, 34, 84, 0.96) 100%
+      );
+    }
+
+    .hero__content {
+      padding: 112px 16px 16px;
+    }
+
+    .hero__title {
+      font-size: 44px;
+    }
+
+    .hero__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .hero__cta {
+      width: 100%;
+      min-height: 104px;
+    }
+
+    .products {
+      padding: 56px 16px;
+    }
+
+    .products__intro {
+      margin-bottom: 32px;
+    }
+
+    .section-title,
+    .section-title--md {
+      font-size: 24px;
+    }
+
+    .products__lede {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .card {
+      top: calc(72px + var(--i) * 8px);
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 12px;
+      min-height: 0;
+      padding: 12px;
+    }
+
+    .card__body {
+      flex: none;
+      padding: 8px 8px 0;
+    }
+
+    .card__title {
+      margin-top: 24px;
+      font-size: 36px;
+    }
+
+    .card__text {
+      font-size: 17px;
+      line-height: 26px;
+    }
+
+    .card__link {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .card__media {
+      order: -1;
+      flex: none;
+      height: 220px;
+      min-height: 0;
+    }
+
+    .about {
+      padding: 0 16px 56px;
+    }
+
+    .about__media {
+      min-height: 320px;
+    }
+
+    .stat--lines {
+      flex: 0 0 80px;
+    }
+
+    .stat--gloves {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .stat__value {
+      font-size: 64px;
+    }
+
+    .stat__unit {
+      font-size: 28px;
+    }
+
+    .about__text {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    .about__btn {
+      width: 100%;
+    }
+
+    .certs {
+      padding: 0 16px 56px;
+    }
+
+    .certs__panel {
+      min-height: 620px;
+    }
+
+    .certs__shade {
+      background: linear-gradient(0deg, rgba(13, 34, 84, 0.96) 0%, rgba(13, 34, 84, 0.86) 62%, rgba(13, 34, 84, 0.15) 100%);
+    }
+
+    .certs__content {
+      padding: 20px;
+    }
+
+    .certs__title {
+      font-size: 24px;
+    }
+
+    .certs__aside {
+      width: 100%;
+    }
+
+    .certs__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .together {
+      padding: 0 16px 56px;
+    }
+
+    .together__title {
+      font-size: 24px;
+    }
+
+    .tcard {
+      min-height: 156px;
+    }
+
+    .tcard__lead,
+    .tcard__title {
+      font-size: 24px;
+    }
+
+    .tcard__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .tcard__action {
+      min-height: 104px;
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+</style>

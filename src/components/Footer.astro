@@ -1,0 +1,155 @@
+---
+import { routes, url } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__cols">
+    <div>
+      <div class="footer__head">Products</div>
+      <a class="footer__big" href={url(routes.nitrile)}>Nitrile</a>
+      <a class="footer__big" href={url(routes.latex)}>Latex</a>
+      <a class="footer__big" href={url(routes.cleanroom)}>Cleanroom</a>
+      <a class="footer__big" href={url(routes.neoprene)}>Neoprene</a>
+    </div>
+    <div>
+      <div class="footer__head">Company</div>
+      <a class="footer__big" href={url(routes.about)}>About Us</a>
+      <a class="footer__big" href={url(routes.certifications)}>Certifications</a>
+      <a class="footer__big" href={url(routes.contact)}>Contact Us</a>
+    </div>
+    <div>
+      <div class="footer__head">Locate Us</div>
+      <div class="footer__text">Brightway Holdings Sdn Bhd<br />Lot 1559, Jalan Istimewa<br />Batu Belah, Klang<br />42100, Selangor, Malaysia</div>
+      <div class="footer__contact">
+        <div class="footer__head">Contact Us</div>
+        <div class="footer__text">
+          Email: <a href="mailto:brightway@brightway919.com">brightway@brightway919.com</a><br />Email 2: <a
+            href="mailto:enquiries@brightway919.com">enquiries@brightway919.com</a
+          ><br />Phone: +(60) 333431007<br />Fax: +(60) 33414800
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__base">
+    <div><span class="footer__small">&copy; Brightway Holdings {year}</span></div>
+    <div><a class="footer__small footer__privacy" href={url(routes.privacy)}>Privacy Policy</a></div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    box-sizing: border-box;
+    --ink: var(--white);
+    padding: 48px 48px 32px;
+    background: var(--primary-950);
+    color: var(--ink);
+  }
+
+  .footer a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: var(--ink);
+    opacity: 0.65;
+  }
+
+  .footer a:focus-visible {
+    outline-color: var(--white);
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .footer__head,
+  .footer__small {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .footer__head {
+    margin-bottom: 24px;
+  }
+
+  .footer__big {
+    display: block;
+    font-size: 48px;
+    line-height: 62px;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  .footer__text {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  .footer__contact {
+    margin-top: 48px;
+  }
+
+  .footer__base {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-top: 160px;
+  }
+
+  .footer__privacy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+
+  @media (max-width: 900px) {
+    .footer__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer {
+      padding: 48px 20px 24px;
+    }
+
+    .footer__cols {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .footer__head {
+      margin-bottom: 20px;
+    }
+
+    .footer__big {
+      font-size: 38px;
+      line-height: 50px;
+    }
+
+    .footer__text {
+      font-size: 16px;
+    }
+
+    .footer__base {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 72px;
+    }
+  }
+</style>

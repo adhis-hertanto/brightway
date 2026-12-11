@@ -1,0 +1,140 @@
+---
+/**
+ * Site-wide scam alert, above the navigation (primary-600).
+ * Desktop and mobile copy differ in the design; both link to the false websites alert.
+ */
+import { routes, url } from '../lib/site';
+
+interface Props {
+  /** True on the false websites alert page itself. */
+  current?: boolean;
+}
+const { current = false } = Astro.props;
+const href = url(routes.alertWebsites);
+---
+
+<div class="alert" data-alert>
+  <div class="alert__desktop">
+    <strong class="alert__tag"><span class="alert__dot" aria-hidden="true"></span>Scam alert</strong>
+    <span class="alert__text">Due to the global glove shortage, please be aware of false websites that may impersonate Brightway Holdings.</span>
+    <a class="alert__more" href={href} aria-current={current ? 'page' : undefined}>Read more</a>
+  </div>
+  <a class="alert__mobile" href={href} aria-current={current ? 'page' : undefined}>
+    <span class="alert__mobile-text"><span class="alert__dot" aria-hidden="true"></span>Beware of false websites with malicious intentions</span>
+    <span class="alert__mobile-more">Read more</span>
+  </a>
+</div>
+
+<style>
+  .alert {
+    position: relative;
+    z-index: 21;
+    background: var(--primary-600);
+    color: var(--white);
+  }
+
+  .alert a {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .alert a:focus-visible {
+    outline-color: var(--white);
+    outline-offset: -2px;
+  }
+
+  .alert__desktop {
+    box-sizing: border-box;
+    min-height: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 4px 24px;
+    padding: 2px 32px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .alert__tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .alert__dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--white);
+  }
+
+  .alert__text {
+    text-align: center;
+  }
+
+  .alert__more {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .alert__mobile {
+    box-sizing: border-box;
+    display: none;
+    height: 32px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .alert__mobile-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .alert__mobile-more {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1100px) {
+    .alert__desktop {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .alert__desktop {
+      display: none;
+    }
+
+    .alert__mobile {
+      display: flex;
+    }
+  }
+</style>

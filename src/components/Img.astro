@@ -1,0 +1,62 @@
+---
+/**
+ * Responsive image. Generates WebP sizes from the original asset.
+ * Pass `mobileSrc` when the mobile artboard uses a different image (art direction, below 641px).
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  mobileSrc?: ImageMetadata;
+  alt: string;
+  class?: string;
+  style?: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  src,
+  mobileSrc,
+  alt,
+  class: className,
+  style,
+  sizes = '100vw',
+  widths = [480, 800, 1200, 1600, 2000],
+  loading = 'lazy'
+} = Astro.props;
+
+async function srcset(image: ImageMetadata) {
+  const usable = widths.filter((w) => w <= image.width);
+  if (!usable.length || usable[usable.length - 1] < image.width) usable.push(image.width);
+  const out = await Promise.all(
+    usable.map(async (w) => {
+      const img = await getImage({ src: image, width: w, format: 'webp' });
+      return `${img.src} ${w}w`;
+    })
+  );
+  return out.join(', ');
+}
+
+const main = await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' });
+const mainSet = await srcset(src);
+const mobileSet = mobileSrc ? await srcset(mobileSrc) : undefined;
+---
+
+<picture>
+  {mobileSet && <source media="(max-width: 640px)" srcset={mobileSet} sizes={sizes} type="image/webp" />}
+  <source srcset={mainSet} sizes={sizes} type="image/webp" />
+  <img
+    src={main.src}
+    alt={alt}
+    class={className}
+    style={style}
+    width={src.width}
+    height={src.height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={loading === 'eager' ? 'high' : undefined}
+  />
+</picture>

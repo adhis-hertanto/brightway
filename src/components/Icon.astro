@@ -1,0 +1,46 @@
+---
+/** Line icons used in the artboards. All are decorative (aria-hidden). */
+interface Props {
+  name: 'arrow' | 'download' | 'chevron-down' | 'chevron-up' | 'menu' | 'close' | 'plus' | 'plus-lg' | 'pin';
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+}
+const { name, size = 24, strokeWidth, class: className } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  arrow: 'M4 12h16M13 5l7 7-7 7',
+  download: 'M12 4v11M7 10.5l5 5 5-5M4 16v4h16v-4',
+  'chevron-down': 'M5 9l7 7 7-7',
+  'chevron-up': 'M5 15l7-7 7 7',
+  menu: 'M4 8h16M4 16h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  plus: 'M12 4v16M4 12h16',
+  'plus-lg': 'M12 3v18M3 12h18',
+  pin: 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z'
+};
+const defaults: Record<Props['name'], number> = {
+  arrow: 1.6,
+  download: 1.6,
+  'chevron-down': 2.2,
+  'chevron-up': 2.2,
+  menu: 1.6,
+  close: 1.6,
+  plus: 1.6,
+  'plus-lg': 1.6,
+  pin: 1.5
+};
+---
+
+<svg
+  aria-hidden="true"
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth ?? defaults[name]}
+>
+  <path d={paths[name]}></path>
+  {name === 'pin' && <circle cx="12" cy="9.5" r="2.5"></circle>}
+</svg>
