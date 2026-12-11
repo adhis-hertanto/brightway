@@ -40,23 +40,23 @@ import AlertPage from '../../components/info/AlertPage.astro';
 
 <style>
   h2 {
-    margin: 48px 0 0;
+    margin: calc(48 * var(--u)) 0 0;
     font-weight: 300;
-    font-size: 32px;
+    font-size: calc(32 * var(--u));
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
 
   h3 {
-    margin: 24px 0 0;
+    margin: calc(24 * var(--u)) 0 0;
     font-weight: 400;
-    font-size: 22px;
-    line-height: 30px;
+    font-size: calc(22 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   @media (max-width: 640px) {
     h2 {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
   }
 </style>

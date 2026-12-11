@@ -49,30 +49,30 @@ const links = [
   .intro {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: calc(24 * var(--u));
   }
 
   .intro__lede {
-    font-size: 18px;
-    line-height: 28px;
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .alerts {
     display: flex;
     flex-direction: column;
-    padding-top: 24px;
+    padding-top: calc(24 * var(--u));
     border-top: 1px solid var(--line);
   }
 
   .alerts__link {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 40px;
+    gap: calc(10 * var(--u));
+    min-height: calc(40 * var(--u));
     color: var(--ink);
     opacity: 0.6;
     text-decoration: none;
-    font-size: 18px;
+    font-size: calc(18 * var(--u));
   }
 
   .alerts__link[aria-current='page'] {
@@ -89,16 +89,16 @@ const links = [
   }
 
   .alerts__dot {
-    width: 8px;
-    height: 8px;
+    width: calc(8 * var(--u));
+    height: calc(8 * var(--u));
     border-radius: 50%;
     background: currentColor;
   }
 
   @media (max-width: 640px) {
     .intro__lede {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
   }
 </style>

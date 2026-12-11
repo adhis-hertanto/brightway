@@ -25,37 +25,37 @@ const { tone = 'ink' } = Astro.props;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 64px 96px;
-    padding: 180px 32px 128px;
+    gap: calc(64 * var(--u)) calc(96 * var(--u));
+    padding: calc(180 * var(--u)) calc(32 * var(--u)) calc(128 * var(--u));
     color: var(--ink);
   }
 
   .info__aside {
     position: sticky;
-    top: 120px;
+    top: calc(120 * var(--u));
     align-self: flex-start;
-    flex: 1 1 360px;
-    max-width: 520px;
+    flex: 1 1 calc(360 * var(--u));
+    max-width: calc(520 * var(--u));
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: calc(40 * var(--u));
   }
 
   .info__aside :global(h1) {
     font-weight: 300;
     letter-spacing: -0.035em;
     line-height: 1.05;
-    font-size: clamp(40px, 4.4vw, 64px);
+    font-size: calc(63.36 * var(--u));
   }
 
   .info__article {
-    flex: 1 1 520px;
-    max-width: 720px;
+    flex: 1 1 calc(520 * var(--u));
+    max-width: calc(720 * var(--u));
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    font-size: 18px;
-    line-height: 28px;
+    gap: calc(24 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .info__article--body {
@@ -64,10 +64,10 @@ const { tone = 'ink' } = Astro.props;
 
   .info__article :global(ul) {
     margin: 0;
-    padding-left: 20px;
+    padding-left: calc(20 * var(--u));
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: calc(12 * var(--u));
   }
 
   .info__article :global(strong) {
@@ -82,17 +82,17 @@ const { tone = 'ink' } = Astro.props;
 
   @media (max-width: 640px) {
     .info {
-      gap: 40px;
-      padding: 120px 16px 64px;
+      gap: calc(40 * var(--u));
+      padding: calc(120 * var(--u)) calc(16 * var(--u)) calc(64 * var(--u));
     }
 
     .info__aside :global(h1) {
-      font-size: 44px;
+      font-size: calc(44 * var(--u));
     }
 
     .info__article {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
   }
 </style>

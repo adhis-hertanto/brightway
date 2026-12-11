@@ -14,7 +14,8 @@ interface Props {
   /** Extra inline style on the image (the Certifications hero is mirrored). */
   imageStyle?: string;
   /** Desktop heading minimum and mobile heading size, in px. */
-  titleMin: number;
+  /** No longer used: the title scales with the fluid unit. */
+  titleMin?: number;
   titleMobile: number;
   /** The two artboards use slightly different desktop gradients. */
   shade: 'about' | 'certs';
@@ -33,7 +34,7 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
   />
   <div class:list={['hero__shade', `hero__shade--${shade}`]}></div>
   <div class="hero__content">
-    <h1 class="display hero__title" style={`--title-min: ${titleMin}px; --title-mobile: ${titleMobile}px`}>{title}</h1>
+    <h1 class="display hero__title" style={`--title-mobile: calc(${titleMobile} * var(--u))`}>{title}</h1>
     <div class="hero__row">
       <p class="hero__text">{text}</p>
       <a class="hero__cta" href={url(routes.contact)}>
@@ -47,7 +48,7 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
 <style>
   .hero {
     position: relative;
-    height: 780px;
+    height: calc(780 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -78,11 +79,11 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 220px 32px 32px;
+    padding: calc(220 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));
   }
 
   .hero__title {
-    font-size: clamp(var(--title-min), 6.6vw, 96px);
+    font-size: calc(95.04 * var(--u));
   }
 
   .hero__row {
@@ -90,29 +91,29 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 32px;
+    gap: calc(32 * var(--u));
   }
 
   .hero__text {
-    max-width: 460px;
-    font-size: 18px;
-    line-height: 28px;
+    max-width: calc(460 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .hero__cta {
     box-sizing: border-box;
-    width: 420px;
+    width: calc(420 * var(--u));
     max-width: 100%;
-    min-height: 128px;
+    min-height: calc(128 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px;
-    border-radius: 8px;
+    padding: calc(20 * var(--u));
+    border-radius: calc(8 * var(--u));
     background: var(--primary-700);
     color: var(--white);
     text-decoration: none;
-    font-size: 22px;
+    font-size: calc(22 * var(--u));
   }
 
   .hero__cta:hover {
@@ -126,7 +127,7 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
 
   @media (max-width: 640px) {
     .hero {
-      height: 720px;
+      height: calc(720 * var(--u));
     }
 
     .hero__shade--about,
@@ -142,7 +143,7 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
     }
 
     .hero__content {
-      padding: 112px 16px 16px;
+      padding: calc(112 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
     }
 
     .hero__title {
@@ -150,13 +151,13 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
     }
 
     .hero__text {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .hero__cta {
       width: 100%;
-      min-height: 104px;
+      min-height: calc(104 * var(--u));
     }
   }
 </style>

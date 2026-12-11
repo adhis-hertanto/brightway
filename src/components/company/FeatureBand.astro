@@ -38,14 +38,14 @@ const { image, alt, label, title, text, href } = Astro.props;
 
 <style>
   .band {
-    padding: 0 32px 96px;
+    padding: 0 calc(32 * var(--u)) calc(96 * var(--u));
   }
 
   .band__panel {
     position: relative;
-    min-height: 720px;
+    min-height: calc(720 * var(--u));
     display: flex;
-    border-radius: 8px;
+    border-radius: calc(8 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -65,45 +65,45 @@ const { image, alt, label, title, text, href } = Astro.props;
     align-content: flex-end;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 40px;
-    padding: 40px;
+    gap: calc(40 * var(--u));
+    padding: calc(40 * var(--u));
   }
 
   .band__head {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    max-width: 720px;
+    gap: calc(24 * var(--u));
+    max-width: calc(720 * var(--u));
   }
 
   .band__title {
-    font-size: clamp(40px, 6vw, 88px);
+    font-size: calc(86.4 * var(--u));
   }
 
   .band__aside {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    width: 440px;
+    gap: calc(24 * var(--u));
+    width: calc(440 * var(--u));
     max-width: 100%;
   }
 
   .band__text {
-    font-size: 18px;
-    line-height: 28px;
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .band__link {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 64px;
-    padding: 0 20px;
-    border-radius: 6px;
+    min-height: calc(64 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    border-radius: calc(6 * var(--u));
     background: var(--white);
     color: var(--primary-900);
     text-decoration: none;
-    font-size: 20px;
+    font-size: calc(20 * var(--u));
   }
 
   .band__link:focus-visible {
@@ -112,11 +112,11 @@ const { image, alt, label, title, text, href } = Astro.props;
 
   @media (max-width: 640px) {
     .band {
-      padding: 0 16px 56px;
+      padding: 0 calc(16 * var(--u)) calc(56 * var(--u));
     }
 
     .band__panel {
-      min-height: 700px;
+      min-height: calc(700 * var(--u));
     }
 
     .band__shade {
@@ -124,11 +124,11 @@ const { image, alt, label, title, text, href } = Astro.props;
     }
 
     .band__content {
-      padding: 20px;
+      padding: calc(20 * var(--u));
     }
 
     .band__title {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .band__aside {
@@ -136,8 +136,8 @@ const { image, alt, label, title, text, href } = Astro.props;
     }
 
     .band__text {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
   }
 </style>

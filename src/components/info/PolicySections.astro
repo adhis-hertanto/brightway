@@ -44,6 +44,7 @@ const rendered = await Promise.all(
               aria-hidden="true"
               width="22"
               height="22"
+              style="width: calc(22 * var(--u)); height: calc(22 * var(--u))"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -87,22 +88,22 @@ const rendered = await Promise.all(
   }
 
   .flat__heading {
-    margin: 40px 0 0;
-    padding-top: 32px;
-    scroll-margin-top: 98px;
+    margin: calc(40 * var(--u)) 0 0;
+    padding-top: calc(32 * var(--u));
+    scroll-margin-top: calc(98 * var(--u));
     border-top: 1px solid var(--line);
     color: var(--ink);
     font-weight: 400;
-    font-size: 24px;
-    line-height: 30px;
+    font-size: calc(24 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   .flat :global(h3) {
-    margin: 8px 0 0;
+    margin: calc(8 * var(--u)) 0 0;
     color: var(--ink);
     font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   .flat :global(a),
@@ -126,19 +127,19 @@ const rendered = await Promise.all(
 
   .acc__button {
     width: 100%;
-    min-height: 72px;
+    min-height: calc(72 * var(--u));
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding: 12px 0;
+    gap: calc(16 * var(--u));
+    padding: calc(12 * var(--u)) 0;
     border: 0;
     background: transparent;
     color: var(--ink);
     font-family: inherit;
     font-weight: 400;
-    font-size: 16px;
-    line-height: 22px;
+    font-size: calc(16 * var(--u));
+    line-height: calc(22 * var(--u));
     text-align: left;
     cursor: pointer;
   }
@@ -150,8 +151,8 @@ const rendered = await Promise.all(
   .acc__panel {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 4px 0 24px;
+    gap: calc(16 * var(--u));
+    padding: calc(4 * var(--u)) 0 calc(24 * var(--u));
   }
 
   .acc__panel[hidden] {
@@ -159,11 +160,11 @@ const rendered = await Promise.all(
   }
 
   .acc :global(h3) {
-    margin: 8px 0 0;
+    margin: calc(8 * var(--u)) 0 0;
     color: var(--ink);
     font-weight: 500;
-    font-size: 17px;
-    line-height: 26px;
+    font-size: calc(17 * var(--u));
+    line-height: calc(26 * var(--u));
   }
 
   @media (max-width: 640px) {

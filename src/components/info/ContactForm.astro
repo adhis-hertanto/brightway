@@ -39,11 +39,11 @@ import Icon from '../Icon.astro';
 
 <style>
   .form {
-    flex: 999 1 560px;
+    flex: 999 1 calc(560 * var(--u));
     min-width: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: calc(16 * var(--u));
   }
 
   /* Content-box on purpose, as in the artboard */
@@ -51,16 +51,16 @@ import Icon from '../Icon.astro';
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px 24px;
-    border-radius: 6px;
+    gap: calc(8 * var(--u));
+    padding: calc(16 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(6 * var(--u));
     background: var(--primary-50);
     color: var(--ink);
     border: 2px solid transparent;
   }
 
   .field--half {
-    flex: 1 1 280px;
+    flex: 1 1 calc(280 * var(--u));
   }
 
   .field--full {
@@ -74,15 +74,15 @@ import Icon from '../Icon.astro';
   .field input,
   .field textarea {
     width: 100%;
-    min-height: 36px;
+    min-height: calc(36 * var(--u));
     padding: 0;
     border: 0;
     outline: 0;
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 20px;
-    line-height: 30px;
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   .field textarea {
@@ -98,25 +98,25 @@ import Icon from '../Icon.astro';
     flex: 1 1 100%;
     display: flex;
     justify-content: flex-end;
-    margin-top: 32px;
+    margin-top: calc(32 * var(--u));
   }
 
   .form__submit {
     box-sizing: border-box;
-    width: 420px;
+    width: calc(420 * var(--u));
     max-width: 100%;
-    min-height: 128px;
+    min-height: calc(128 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: stretch;
-    padding: 20px;
+    padding: calc(20 * var(--u));
     border: 0;
-    border-radius: 8px;
+    border-radius: calc(8 * var(--u));
     background: var(--primary-700);
     color: var(--white);
     font: inherit;
-    font-size: 22px;
+    font-size: calc(22 * var(--u));
     text-align: left;
     cursor: pointer;
   }
@@ -129,7 +129,7 @@ import Icon from '../Icon.astro';
   @media (max-width: 640px) {
     .form__submit {
       width: 100%;
-      min-height: 104px;
+      min-height: calc(104 * var(--u));
     }
   }
 </style>

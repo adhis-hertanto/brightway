@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
   .footer {
     box-sizing: border-box;
     --ink: var(--white);
-    padding: 48px 48px 32px;
+    padding: calc(48 * var(--u)) calc(48 * var(--u)) calc(32 * var(--u));
     background: var(--primary-950);
     color: var(--ink);
   }
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
   .footer__cols {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 32px;
+    gap: calc(32 * var(--u));
     align-items: start;
   }
 
@@ -72,46 +72,46 @@ const year = new Date().getFullYear();
   .footer__small {
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: 13px;
-    line-height: 20px;
+    font-size: calc(13 * var(--u));
+    line-height: calc(20 * var(--u));
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   .footer__head {
-    margin-bottom: 24px;
+    margin-bottom: calc(24 * var(--u));
   }
 
   .footer__big {
     display: block;
-    font-size: 48px;
-    line-height: 62px;
+    font-size: calc(48 * var(--u));
+    line-height: calc(62 * var(--u));
     letter-spacing: -0.02em;
     font-weight: 300;
   }
 
   .footer__text {
-    font-size: 18px;
-    line-height: 28px;
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
     font-weight: 300;
   }
 
   .footer__contact {
-    margin-top: 48px;
+    margin-top: calc(48 * var(--u));
   }
 
   .footer__base {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 32px;
+    gap: calc(32 * var(--u));
     align-items: center;
-    margin-top: 160px;
+    margin-top: calc(160 * var(--u));
   }
 
   .footer__privacy {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: calc(32 * var(--u));
   }
 
   @media (max-width: 900px) {
@@ -122,34 +122,34 @@ const year = new Date().getFullYear();
 
   @media (max-width: 640px) {
     .footer {
-      padding: 48px 20px 24px;
+      padding: calc(48 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u));
     }
 
     .footer__cols {
       display: flex;
       flex-direction: column;
-      gap: 56px;
+      gap: calc(56 * var(--u));
     }
 
     .footer__head {
-      margin-bottom: 20px;
+      margin-bottom: calc(20 * var(--u));
     }
 
     .footer__big {
-      font-size: 38px;
-      line-height: 50px;
+      font-size: calc(38 * var(--u));
+      line-height: calc(50 * var(--u));
     }
 
     .footer__text {
-      font-size: 16px;
+      font-size: calc(16 * var(--u));
     }
 
     .footer__base {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px 16px;
-      margin-top: 72px;
+      gap: calc(8 * var(--u)) calc(16 * var(--u));
+      margin-top: calc(72 * var(--u));
     }
   }
 </style>

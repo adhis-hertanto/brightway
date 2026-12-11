@@ -213,7 +213,7 @@ const products = [
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    height: 780px;
+    height: calc(780 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -235,12 +235,12 @@ const products = [
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 220px 32px 32px;
+    padding: calc(220 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));
   }
 
   .hero__title {
-    max-width: 760px;
-    font-size: clamp(44px, 6.6vw, 96px);
+    max-width: calc(760 * var(--u));
+    font-size: calc(95.04 * var(--u));
   }
 
   .hero__row {
@@ -248,29 +248,29 @@ const products = [
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 32px;
+    gap: calc(32 * var(--u));
   }
 
   .hero__text {
-    max-width: 460px;
-    font-size: 18px;
-    line-height: 28px;
+    max-width: calc(460 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .hero__cta {
     box-sizing: border-box;
-    width: 420px;
+    width: calc(420 * var(--u));
     max-width: 100%;
-    min-height: 128px;
+    min-height: calc(128 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px;
-    border-radius: 8px;
+    padding: calc(20 * var(--u));
+    border-radius: calc(8 * var(--u));
     background: var(--primary-700);
     color: var(--white);
     text-decoration: none;
-    font-size: 22px;
+    font-size: calc(22 * var(--u));
   }
 
   .hero__cta:hover {
@@ -284,7 +284,7 @@ const products = [
 
   /* ---------- Products (stacked sticky cards) ---------- */
   .products {
-    padding: 96px 32px;
+    padding: calc(96 * var(--u)) calc(32 * var(--u));
   }
 
   .products__intro {
@@ -292,41 +292,41 @@ const products = [
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 24px;
-    margin-bottom: 64px;
+    gap: calc(24 * var(--u));
+    margin-bottom: calc(64 * var(--u));
   }
 
   .section-title {
     color: var(--ink);
-    font-size: clamp(44px, 6vw, 88px);
+    font-size: calc(86.4 * var(--u));
   }
 
   .section-title--md {
-    font-size: clamp(40px, 5vw, 72px);
+    font-size: calc(72 * var(--u));
   }
 
   .products__lede {
-    max-width: 640px;
-    font-size: 18px;
-    line-height: 28px;
+    max-width: calc(640 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .stack {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: calc(32 * var(--u));
   }
 
   .card {
     box-sizing: border-box;
     position: sticky;
-    top: calc(96px + var(--i) * 16px);
+    top: calc(calc(96 * var(--u)) + var(--i) * calc(16 * var(--u)));
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    min-height: 620px;
-    padding: 16px;
-    border-radius: 8px;
+    gap: calc(16 * var(--u));
+    min-height: calc(620 * var(--u));
+    padding: calc(16 * var(--u));
+    border-radius: calc(8 * var(--u));
   }
 
   .card--light {
@@ -346,11 +346,11 @@ const products = [
   }
 
   .card__body {
-    flex: 1 1 440px;
+    flex: 1 1 calc(440 * var(--u));
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 8px 64px 0 16px;
+    padding: calc(8 * var(--u)) calc(64 * var(--u)) 0 calc(16 * var(--u));
   }
 
   .card__meta {
@@ -360,15 +360,15 @@ const products = [
   }
 
   .card__title {
-    margin-top: 64px;
-    font-size: clamp(40px, 5vw, 72px);
+    margin-top: calc(64 * var(--u));
+    font-size: calc(72 * var(--u));
   }
 
   .card__text {
-    margin: 24px 0 40px;
-    max-width: 520px;
-    font-size: 20px;
-    line-height: 30px;
+    margin: calc(24 * var(--u)) 0 calc(40 * var(--u));
+    max-width: calc(520 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
     color: var(--card-muted);
   }
 
@@ -382,12 +382,12 @@ const products = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 64px;
+    min-height: calc(64 * var(--u));
     border-top: 1px solid var(--card-line);
     color: var(--card-ink);
     text-decoration: none;
-    font-size: 24px;
-    line-height: 30px;
+    font-size: calc(24 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   .card__link:hover {
@@ -399,10 +399,10 @@ const products = [
   }
 
   .card__media {
-    flex: 1 1 440px;
+    flex: 1 1 calc(440 * var(--u));
     position: relative;
-    min-height: 360px;
-    border-radius: 4px;
+    min-height: calc(360 * var(--u));
+    border-radius: calc(4 * var(--u));
     overflow: hidden;
   }
 
@@ -410,30 +410,30 @@ const products = [
   .about {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px 48px;
-    padding: 0 32px 96px;
+    gap: calc(32 * var(--u)) calc(48 * var(--u));
+    padding: 0 calc(32 * var(--u)) calc(96 * var(--u));
   }
 
   .about__media {
-    flex: 1 1 480px;
+    flex: 1 1 calc(480 * var(--u));
     position: relative;
-    min-height: 820px;
-    border-radius: 8px;
+    min-height: calc(820 * var(--u));
+    border-radius: calc(8 * var(--u));
     overflow: hidden;
   }
 
   .about__body {
-    flex: 1 1 480px;
+    flex: 1 1 calc(480 * var(--u));
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: calc(48 * var(--u));
   }
 
   .about__head {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: calc(24 * var(--u));
   }
 
   .about__label {
@@ -443,18 +443,18 @@ const products = [
   .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: calc(24 * var(--u));
   }
 
   .stat {
-    flex: 1 1 240px;
+    flex: 1 1 calc(240 * var(--u));
     border-top: 1px solid var(--line);
-    padding-top: 32px;
+    padding-top: calc(32 * var(--u));
     color: var(--ink);
   }
 
   .stat__value {
-    font-size: 88px;
+    font-size: calc(88 * var(--u));
     line-height: 1;
     letter-spacing: -0.04em;
   }
@@ -464,26 +464,26 @@ const products = [
   }
 
   .stat__unit {
-    font-size: 40px;
-    margin-left: 8px;
+    font-size: calc(40 * var(--u));
+    margin-left: calc(8 * var(--u));
   }
 
   .stat__label {
-    margin-top: 16px;
+    margin-top: calc(16 * var(--u));
   }
 
   .about__foot {
     margin-top: auto;
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    max-width: 580px;
+    gap: calc(32 * var(--u));
+    max-width: calc(580 * var(--u));
   }
 
   .about__text {
     color: var(--ink);
-    font-size: 24px;
-    line-height: 34px;
+    font-size: calc(24 * var(--u));
+    line-height: calc(34 * var(--u));
     letter-spacing: -0.01em;
   }
 
@@ -491,11 +491,11 @@ const products = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 64px;
-    padding: 0 20px;
-    border-radius: 6px;
+    min-height: calc(64 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    border-radius: calc(6 * var(--u));
     text-decoration: none;
-    font-size: 20px;
+    font-size: calc(20 * var(--u));
   }
 
   .btn-row--primary {
@@ -514,20 +514,20 @@ const products = [
 
   .about__btn {
     box-sizing: border-box;
-    width: 440px;
+    width: calc(440 * var(--u));
     max-width: 100%;
   }
 
   /* ---------- Certificates ---------- */
   .certs {
-    padding: 0 32px 96px;
+    padding: 0 calc(32 * var(--u)) calc(96 * var(--u));
   }
 
   .certs__panel {
     position: relative;
-    min-height: 720px;
+    min-height: calc(720 * var(--u));
     display: flex;
-    border-radius: 8px;
+    border-radius: calc(8 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -547,32 +547,32 @@ const products = [
     align-content: flex-end;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 40px;
-    padding: 40px;
+    gap: calc(40 * var(--u));
+    padding: calc(40 * var(--u));
   }
 
   .certs__head {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    max-width: 720px;
+    gap: calc(24 * var(--u));
+    max-width: calc(720 * var(--u));
   }
 
   .certs__title {
-    font-size: clamp(40px, 6vw, 88px);
+    font-size: calc(86.4 * var(--u));
   }
 
   .certs__aside {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    width: 440px;
+    gap: calc(24 * var(--u));
+    width: calc(440 * var(--u));
     max-width: 100%;
   }
 
   .certs__text {
-    font-size: 18px;
-    line-height: 28px;
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
   }
 
   .certs a:focus-visible {
@@ -583,39 +583,39 @@ const products = [
   .together {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px 48px;
-    padding: 0 32px 96px;
+    gap: calc(32 * var(--u)) calc(48 * var(--u));
+    padding: 0 calc(32 * var(--u)) calc(96 * var(--u));
   }
 
   .together__head {
-    flex: 1 1 440px;
+    flex: 1 1 calc(440 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 48px;
+    gap: calc(48 * var(--u));
   }
 
   .together__title {
-    max-width: 640px;
+    max-width: calc(640 * var(--u));
     color: var(--ink);
-    font-size: clamp(44px, 6.6vw, 96px);
+    font-size: calc(95.04 * var(--u));
   }
 
   .together__cards {
-    flex: 1 1 440px;
+    flex: 1 1 calc(440 * var(--u));
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: calc(16 * var(--u));
   }
 
   .tcard {
-    min-height: 320px;
+    min-height: calc(320 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
-    padding: 16px;
-    border-radius: 8px;
+    gap: calc(24 * var(--u));
+    padding: calc(16 * var(--u));
+    border-radius: calc(8 * var(--u));
     text-decoration: none;
   }
 
@@ -634,9 +634,9 @@ const products = [
   }
 
   .tcard__lead {
-    max-width: 520px;
-    padding: 8px;
-    font-size: 32px;
+    max-width: calc(520 * var(--u));
+    padding: calc(8 * var(--u));
+    font-size: calc(32 * var(--u));
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
@@ -644,32 +644,32 @@ const products = [
   .tcard__copy {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 8px;
+    gap: calc(12 * var(--u));
+    padding: calc(8 * var(--u));
   }
 
   .tcard__title {
-    font-size: 32px;
+    font-size: calc(32 * var(--u));
     letter-spacing: -0.02em;
   }
 
   .tcard__text {
-    font-size: 18px;
-    line-height: 28px;
-    max-width: 420px;
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
+    max-width: calc(420 * var(--u));
   }
 
   .tcard__action {
     box-sizing: border-box;
-    min-height: 128px;
+    min-height: calc(128 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
-    padding: 16px;
-    border-radius: 4px;
-    font-size: 20px;
-    line-height: 30px;
+    gap: calc(16 * var(--u));
+    padding: calc(16 * var(--u));
+    border-radius: calc(4 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
   }
 
   .tcard--blue .tcard__action {
@@ -683,7 +683,7 @@ const products = [
   /* ---------- Mobile (HomeMobile, 390px) ---------- */
   @media (max-width: 640px) {
     .hero {
-      height: 680px;
+      height: calc(680 * var(--u));
     }
 
     .hero :global(.hero__img) {
@@ -702,87 +702,87 @@ const products = [
     }
 
     .hero__content {
-      padding: 112px 16px 16px;
+      padding: calc(112 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
     }
 
     .hero__title {
-      font-size: 44px;
+      font-size: calc(44 * var(--u));
     }
 
     .hero__text {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .hero__cta {
       width: 100%;
-      min-height: 104px;
+      min-height: calc(104 * var(--u));
     }
 
     .products {
-      padding: 56px 16px;
+      padding: calc(56 * var(--u)) calc(16 * var(--u));
     }
 
     .products__intro {
-      margin-bottom: 32px;
+      margin-bottom: calc(32 * var(--u));
     }
 
     .section-title,
     .section-title--md {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .products__lede {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .card {
-      top: calc(72px + var(--i) * 8px);
+      top: calc(calc(72 * var(--u)) + var(--i) * calc(8 * var(--u)));
       flex-direction: column;
       flex-wrap: nowrap;
-      gap: 12px;
+      gap: calc(12 * var(--u));
       min-height: 0;
-      padding: 12px;
+      padding: calc(12 * var(--u));
     }
 
     .card__body {
       flex: none;
-      padding: 8px 8px 0;
+      padding: calc(8 * var(--u)) calc(8 * var(--u)) 0;
     }
 
     .card__title {
-      margin-top: 24px;
-      font-size: 36px;
+      margin-top: calc(24 * var(--u));
+      font-size: calc(36 * var(--u));
     }
 
     .card__text {
-      font-size: 17px;
-      line-height: 26px;
+      font-size: calc(17 * var(--u));
+      line-height: calc(26 * var(--u));
     }
 
     .card__link {
-      font-size: 18px;
-      line-height: 24px;
+      font-size: calc(18 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .card__media {
       order: -1;
       flex: none;
-      height: 220px;
+      height: calc(220 * var(--u));
       min-height: 0;
     }
 
     .about {
-      padding: 0 16px 56px;
+      padding: 0 calc(16 * var(--u)) calc(56 * var(--u));
     }
 
     .about__media {
-      min-height: 320px;
+      min-height: calc(320 * var(--u));
     }
 
     .stat--lines {
-      flex: 0 0 80px;
+      flex: 0 0 calc(80 * var(--u));
     }
 
     .stat--gloves {
@@ -791,16 +791,16 @@ const products = [
     }
 
     .stat__value {
-      font-size: 64px;
+      font-size: calc(64 * var(--u));
     }
 
     .stat__unit {
-      font-size: 28px;
+      font-size: calc(28 * var(--u));
     }
 
     .about__text {
-      font-size: 20px;
-      line-height: 30px;
+      font-size: calc(20 * var(--u));
+      line-height: calc(30 * var(--u));
     }
 
     .about__btn {
@@ -808,11 +808,11 @@ const products = [
     }
 
     .certs {
-      padding: 0 16px 56px;
+      padding: 0 calc(16 * var(--u)) calc(56 * var(--u));
     }
 
     .certs__panel {
-      min-height: 620px;
+      min-height: calc(620 * var(--u));
     }
 
     .certs__shade {
@@ -820,11 +820,11 @@ const products = [
     }
 
     .certs__content {
-      padding: 20px;
+      padding: calc(20 * var(--u));
     }
 
     .certs__title {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .certs__aside {
@@ -832,36 +832,36 @@ const products = [
     }
 
     .certs__text {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .together {
-      padding: 0 16px 56px;
+      padding: 0 calc(16 * var(--u)) calc(56 * var(--u));
     }
 
     .together__title {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .tcard {
-      min-height: 156px;
+      min-height: calc(156 * var(--u));
     }
 
     .tcard__lead,
     .tcard__title {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .tcard__text {
-      font-size: 16px;
-      line-height: 24px;
+      font-size: calc(16 * var(--u));
+      line-height: calc(24 * var(--u));
     }
 
     .tcard__action {
-      min-height: 104px;
-      font-size: 17px;
-      line-height: 26px;
+      min-height: calc(104 * var(--u));
+      font-size: calc(17 * var(--u));
+      line-height: calc(26 * var(--u));
     }
   }
 </style>

@@ -139,58 +139,58 @@ const facilities = [
 
 <style>
   .who {
-    padding: 96px 32px;
+    padding: calc(96 * var(--u)) calc(32 * var(--u));
   }
 
   .who__label {
-    margin: 0 0 32px;
+    margin: 0 0 calc(32 * var(--u));
     font-weight: 400;
     color: var(--ink);
   }
 
   .who__text {
-    max-width: 1000px;
+    max-width: calc(1000 * var(--u));
     color: var(--ink);
-    font-size: clamp(30px, 3.2vw, 46px);
+    font-size: calc(46 * var(--u));
     line-height: 1.3;
     letter-spacing: -0.025em;
   }
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
-    gap: 32px 24px;
-    margin-top: 72px;
+    grid-template-columns: repeat(auto-fit, minmax(calc(300 * var(--u)), calc(360 * var(--u))));
+    gap: calc(32 * var(--u)) calc(24 * var(--u));
+    margin-top: calc(72 * var(--u));
   }
 
   .stat {
     border-top: 1px solid var(--line);
-    padding-top: 40px;
+    padding-top: calc(40 * var(--u));
     color: var(--ink);
   }
 
   .stat__value {
-    font-size: 88px;
+    font-size: calc(88 * var(--u));
     line-height: 1;
     letter-spacing: -0.04em;
     white-space: nowrap;
   }
 
   .stat__unit {
-    font-size: 40px;
-    margin-left: 8px;
+    font-size: calc(40 * var(--u));
+    margin-left: calc(8 * var(--u));
   }
 
   .stat__label {
-    margin-top: 24px;
+    margin-top: calc(24 * var(--u));
   }
 
   .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(calc(300 * var(--u)), 1fr));
+    gap: calc(24 * var(--u));
     align-items: start;
-    margin-top: 72px;
+    margin-top: calc(72 * var(--u));
   }
 
   .gallery :global(.gallery__img) {
@@ -198,28 +198,28 @@ const facilities = [
     height: auto;
     aspect-ratio: 10 / 7;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: calc(6 * var(--u));
   }
 
   .facilities {
-    padding: 96px 32px;
+    padding: calc(96 * var(--u)) calc(32 * var(--u));
   }
 
   .facilities__head {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    margin-bottom: 64px;
+    gap: calc(24 * var(--u));
+    margin-bottom: calc(64 * var(--u));
   }
 
   .facilities__title {
     color: var(--ink);
-    font-size: clamp(44px, 6vw, 88px);
+    font-size: calc(86.4 * var(--u));
   }
 
   .facilities__lede {
-    font-size: 20px;
-    line-height: 30px;
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
     color: var(--ink);
   }
 
@@ -229,32 +229,32 @@ const facilities = [
 
   @media (max-width: 640px) {
     .who {
-      padding: 56px 16px;
+      padding: calc(56 * var(--u)) calc(16 * var(--u));
     }
 
     .who__text {
-      font-size: 26px;
+      font-size: calc(26 * var(--u));
     }
 
     .stats {
       grid-template-columns: auto 1fr;
-      gap: 24px;
-      margin-top: 40px;
+      gap: calc(24 * var(--u));
+      margin-top: calc(40 * var(--u));
     }
 
     .stat__value {
-      font-size: 64px;
+      font-size: calc(64 * var(--u));
     }
 
     .stat__unit {
-      font-size: 28px;
+      font-size: calc(28 * var(--u));
     }
 
     .gallery {
       display: flex;
       overflow-x: auto;
-      gap: 12px;
-      margin-top: 40px;
+      gap: calc(12 * var(--u));
+      margin-top: calc(40 * var(--u));
     }
 
     .gallery__item {
@@ -263,20 +263,20 @@ const facilities = [
     }
 
     .facilities {
-      padding: 56px 16px;
+      padding: calc(56 * var(--u)) calc(16 * var(--u));
     }
 
     .facilities__head {
-      margin-bottom: 32px;
+      margin-bottom: calc(32 * var(--u));
     }
 
     .facilities__title {
-      font-size: 24px;
+      font-size: calc(24 * var(--u));
     }
 
     .facilities__lede {
-      font-size: 17px;
-      line-height: 26px;
+      font-size: calc(17 * var(--u));
+      line-height: calc(26 * var(--u));
     }
   }
 </style>

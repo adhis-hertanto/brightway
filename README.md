@@ -40,8 +40,23 @@ If the site moves to a custom domain, change `site` and remove `base` in `astro.
 | `src/lib/site.ts` | Routes, base path helper and the brochure path |
 | `public/` | Files copied as they are (favicon, brochure) |
 
-Breakpoints: the header switches to the mobile menu at 900px and below. Page content switches to the
-mobile artboard layout at 640px and below.
+## Fluid sizing
+
+Sizes are written in artboard pixels times a fluid unit, `calc(N * var(--u))`, defined in
+`src/styles/global.css`. Type, spacing, images and icons scale with the viewport, so the page keeps the
+same proportions on a laptop and a large monitor.
+
+| Viewport | Design used | 1 unit | Range |
+|---|---|---|---|
+| 641px and wider | 1440 desktop artboard | 100vw / 1440 | 0.85px (1224px wide) to 1.5px (2160px wide) |
+| 640px and narrower | 390 mobile artboard | 100vw / 390 | 0.82px (320px wide) to 1.2px (468px wide) |
+
+At 1440px and 390px the unit is exactly 1px, so the pages match the artboards. Outside the ranges the
+unit stops changing and the layout reflows instead. Borders and focus outlines stay at 1px and 2px.
+When adding styles, write `calc(24 * var(--u))` instead of `24px`.
+
+Layout breakpoints: the header switches to the mobile menu at 900px and below, and page content switches to
+the mobile artboard layout at 640px and below.
 
 ## Still to decide
 
