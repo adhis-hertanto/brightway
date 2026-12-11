@@ -351,8 +351,26 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
       height: calc(28 * var(--u));
     }
 
-    .pill,
+    .pill {
+      display: none;
+    }
+
+    /* Compact Contact Us button to the left of the menu button, matching its height */
     .cta {
+      min-height: calc(44 * var(--u));
+      padding: 0 calc(16 * var(--u));
+      border-radius: calc(8 * var(--u));
+      font-size: calc(14 * var(--u));
+    }
+
+    /* No bar background on mobile: the logo and buttons sit over the page.
+       The bar is only filled while the menu is open. */
+    .site-header[data-state='solid'],
+    .site-header[data-state='split'] {
+      background: transparent;
+    }
+
+    .site-header.is-menu-open .cta {
       display: none;
     }
 
