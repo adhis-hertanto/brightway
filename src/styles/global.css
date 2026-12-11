@@ -175,3 +175,9 @@ html.menu-open,
 html.menu-open body {
   overflow: hidden;
 }
+
+/* Accordion plus icon: rotates to a cross when open (see src/scripts/disclosure.ts) */
+[aria-expanded='true'] > .disclosure-icon,
+[aria-expanded='true'] .disclosure-icon {
+  transform: rotate(45deg);
+}

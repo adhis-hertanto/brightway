@@ -31,5 +31,8 @@ const { title, headerMode = 'overlay', section, product, alertCurrent = false } 
     <Header mode={headerMode} section={section} product={product} />
     <slot />
     <Footer />
+    <script>
+      import '../scripts/disclosure';
+    </script>
   </body>
 </html>
