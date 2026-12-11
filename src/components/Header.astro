@@ -36,6 +36,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
 ---
 
 <header class="site-header" data-header data-mode={mode} data-state={initialState}>
+  <slot />
   <div class="site-header__bar">
     <a class="site-header__home" href={url(routes.home)} aria-label="Brightway home">
       <img class="logo logo--light" src={logoLight.src} width={logoLight.width} height={logoLight.height} alt="Brightway" />
@@ -121,12 +122,12 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     z-index: 20;
     left: 0;
     right: 0;
-    top: var(--header-top, var(--alert-h));
+    top: 0;
   }
 
   /* Hidden while scrolling down, back as soon as the visitor scrolls up (see script) */
   .site-header[data-hidden] {
-    transform: translateY(calc(-100% - var(--header-top, 0px) - calc(32 * var(--u))));
+    transform: translateY(calc(-100% - calc(32 * var(--u))));
   }
 
   :global(.motion) .site-header {
@@ -518,7 +519,14 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
   const desktopQuery = window.matchMedia('(min-width: 901px)');
 
   if (header) {
-    /* ---------- Position under the alert bar, and solid or clear state ---------- */
+    /* ---------- Alert bar space, and solid or clear state ---------- */
+    // The alert bar sits at the top of the fixed header. The page keeps a space of the same height under it.
+    if (alertBar) {
+      const setSpace = () => document.documentElement.style.setProperty('--alert-space', `${alertBar.offsetHeight}px`);
+      setSpace();
+      new ResizeObserver(setSpace).observe(alertBar);
+    }
+
     const mode = header.dataset.mode;
     const hero = document.querySelector<HTMLElement>('[data-hero]');
 
@@ -531,8 +539,6 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     const update = () => {
       const y = window.scrollY || 0;
       const u = unit();
-      const alertH = alertBar ? alertBar.offsetHeight : 0;
-      header.style.setProperty('--header-top', `${Math.max(0, alertH - y)}px`);
 
       let state = 'solid';
       if (mode === 'overlay') {
@@ -555,7 +561,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
         header.classList.contains('is-menu-open') ||
         header.querySelector('[aria-expanded="true"]') !== null ||
         header.contains(document.activeElement);
-      if (busy || y <= alertH + header.offsetHeight) {
+      if (busy || y <= header.offsetHeight) {
         header.removeAttribute('data-hidden');
       } else if (delta > 6) {
         header.setAttribute('data-hidden', '');

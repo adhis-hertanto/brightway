@@ -30,8 +30,11 @@ const { title, headerMode = 'overlay', section, product, alertCurrent = false } 
     </script>
   </head>
   <body>
-    <AlertBar current={alertCurrent} />
-    <Header mode={headerMode} section={section} product={product} />
+    <Header mode={headerMode} section={section} product={product}>
+      <AlertBar current={alertCurrent} />
+    </Header>
+    <!-- Keeps the page below the fixed alert bar, as in the artboards -->
+    <div class="alert-space" aria-hidden="true"></div>
     <div class="page" data-page>
       <slot />
     </div>

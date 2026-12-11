@@ -187,6 +187,11 @@ p {
   flex-shrink: 0;
 }
 
+/* Space under the fixed alert bar (its height is measured by the header script) */
+.alert-space {
+  height: var(--alert-space, var(--alert-h));
+}
+
 /* Lock page scroll while the mobile menu is open */
 html.menu-open,
 html.menu-open body {
@@ -305,7 +310,7 @@ html.menu-open body {
 
 /* Page transitions: browsers that support cross-document View Transitions
    wipe the new page up from the bottom while the old one drifts up and dims.
-   Other browsers navigate as normal. The header and alert bar stay in place. */
+   Other browsers navigate as normal. The header (with the alert bar) stays in place. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -313,10 +318,6 @@ html.menu-open body {
 
   .site-header {
     view-transition-name: site-header;
-  }
-
-  .alert {
-    view-transition-name: alert-bar;
   }
 
   ::view-transition-group(root) {
@@ -331,8 +332,7 @@ html.menu-open body {
     animation: page-in 0.8s var(--ease-mask) both;
   }
 
-  ::view-transition-group(site-header),
-  ::view-transition-group(alert-bar) {
+  ::view-transition-group(site-header) {
     animation-duration: 0.4s;
   }
 }
