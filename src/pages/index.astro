@@ -60,7 +60,7 @@ const products = [
 
 <BaseLayout title="Brightway Home" section="home" headerMode="overlay">
   <main>
-    <section class="hero" data-hero data-parallax>
+    <section class="hero under-alert" data-hero data-parallax>
       <div class="hero__media" data-parallax-media>
         <Img
           src={hero}
@@ -325,11 +325,14 @@ const products = [
   .card {
     box-sizing: border-box;
     position: sticky;
-    top: calc(calc(96 * var(--u)) + var(--i) * calc(16 * var(--u)));
+    /* Just below the header while it shows, close to the top while it is hidden (see Header script) */
+    top: calc(var(--header-offset, 0px) + calc(24 * var(--u)) + var(--i) * calc(16 * var(--u)));
     display: flex;
     flex-wrap: wrap;
     gap: calc(16 * var(--u));
-    min-height: calc(620 * var(--u));
+    /* As designed, but never taller than the space under the header, so the whole card stays on screen */
+    height: min(calc(620 * var(--u)), calc(100vh - var(--header-h, calc(130 * var(--u))) - calc(24 * var(--u)) - 3 * calc(16 * var(--u)) - calc(24 * var(--u))));
+    min-height: calc(400 * var(--u));
     padding: calc(16 * var(--u));
     border-radius: calc(8 * var(--u));
   }
@@ -406,9 +409,13 @@ const products = [
   .card__media {
     flex: 1 1 calc(440 * var(--u));
     position: relative;
-    min-height: calc(360 * var(--u));
+    min-height: min(calc(360 * var(--u)), 100%);
     border-radius: calc(4 * var(--u));
     overflow: hidden;
+  }
+
+  :global(.motion) .card {
+    transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* ---------- About ---------- */
@@ -743,7 +750,8 @@ const products = [
     }
 
     .card {
-      top: calc(calc(72 * var(--u)) + var(--i) * calc(8 * var(--u)));
+      top: calc(var(--header-offset, 0px) + calc(12 * var(--u)) + var(--i) * calc(8 * var(--u)));
+      height: auto;
       flex-direction: column;
       flex-wrap: nowrap;
       gap: calc(12 * var(--u));

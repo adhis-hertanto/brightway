@@ -1,28 +1,70 @@
 ---
 /**
- * Site-wide scam alert, above the navigation (primary-600).
- * Desktop and mobile copy differ in the design; both link to the false websites alert.
+ * Site-wide scam alert, at the top of the fixed header (primary-600).
+ *
+ * Rotates through the three alerts. Each message slides up from the bottom, and
+ * "Read more" (which stretches over the whole bar) leads to the page for the alert
+ * on show. Rotation pauses while the bar is hovered or focused, the dots pick an
+ * alert, and with reduced motion the bar does not rotate on its own.
+ *
+ * The first alert uses the designed copy (desktop and mobile versions differ).
+ * Alerts 2 and 3 use the copy supplied by Brightway.
  */
 import { routes, url } from '../lib/site';
 
 interface Props {
-  /** True on the false websites alert page itself. */
+  /** Kept for the layout's API: the current alert page is now detected by the script. */
   current?: boolean;
 }
-const { current = false } = Astro.props;
-const href = url(routes.alertWebsites);
+
+const alerts = [
+  {
+    href: url(routes.alertWebsites),
+    desktop: 'Due to the global glove shortage, please be aware of false websites that may impersonate Brightway Holdings.',
+    mobile: 'Beware of false websites with malicious intentions'
+  },
+  {
+    href: url(routes.alertEmails),
+    desktop: 'There has been an upsurge in spoofing emails from unscrupulous entities with malicious intentions.'
+  },
+  {
+    href: url(routes.alertProducts),
+    desktop: 'Beware of products falsely claiming to be made by Brightway or with imitation Brightway labels.'
+  }
+];
 ---
 
 <div class="alert" data-alert>
-  <div class="alert__desktop">
+  <div class="alert__inner">
     <strong class="alert__tag"><span class="alert__dot" aria-hidden="true"></span>Scam alert</strong>
-    <span class="alert__text">Due to the global glove shortage, please be aware of false websites that may impersonate Brightway Holdings.</span>
-    <a class="alert__more" href={href} aria-current={current ? 'page' : undefined}>Read more</a>
+    <div class="alert__slides">
+      {
+        alerts.map((a, i) => (
+          <p class="alert__slide" data-alert-slide data-href={a.href} data-current={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+            <span class="alert__dot alert__dot--mobile" aria-hidden="true" />
+            {a.mobile ? (
+              <>
+                <span class="alert__copy--desktop">{a.desktop}</span>
+                <span class="alert__copy--mobile">{a.mobile}</span>
+              </>
+            ) : (
+              <span>{a.desktop}</span>
+            )}
+          </p>
+        ))
+      }
+    </div>
+    <div class="alert__end">
+      <div class="alert__dots">
+        {
+          alerts.map((_, i) => (
+            <button type="button" class="alert__pick" data-alert-pick aria-label={`Alert ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} />
+          ))
+        }
+      </div>
+      <a class="alert__more" href={alerts[0].href} data-alert-more>Read more</a>
+    </div>
   </div>
-  <a class="alert__mobile" href={href} aria-current={current ? 'page' : undefined}>
-    <span class="alert__mobile-text"><span class="alert__dot" aria-hidden="true"></span>Beware of false websites with malicious intentions</span>
-    <span class="alert__mobile-more">Read more</span>
-  </a>
 </div>
 
 <style>
@@ -38,12 +80,14 @@ const href = url(routes.alertWebsites);
     text-decoration: none;
   }
 
-  .alert a:focus-visible {
+  .alert a:focus-visible,
+  .alert button:focus-visible {
     outline-color: var(--white);
     outline-offset: -2px;
   }
 
-  .alert__desktop {
+  .alert__inner {
+    position: relative;
     box-sizing: border-box;
     min-height: calc(32 * var(--u));
     display: grid;
@@ -75,12 +119,70 @@ const href = url(routes.alertWebsites);
     background: var(--white);
   }
 
-  .alert__text {
+  /* All three messages share one grid cell, so the bar is always as tall as the longest
+     and never changes height as they rotate */
+  .alert__slides {
+    display: grid;
+    overflow: hidden;
+  }
+
+  .alert__slide {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--u));
+    margin: 0;
     text-align: center;
   }
 
-  .alert__more {
+  .alert__slide:not([data-current]):not([data-leaving]) {
+    visibility: hidden;
+  }
+
+  .alert__dot--mobile,
+  .alert__copy--mobile {
+    display: none;
+  }
+
+  .alert__end {
     justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+  }
+
+  .alert__dots {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  .alert__pick {
+    width: calc(16 * var(--u));
+    height: calc(24 * var(--u));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .alert__pick::before {
+    content: '';
+    display: block;
+    width: calc(5 * var(--u));
+    height: calc(5 * var(--u));
+    margin: auto;
+    border-radius: 50%;
+    background: var(--white);
+    opacity: 0.45;
+  }
+
+  .alert__pick[aria-pressed='true']::before {
+    opacity: 1;
+  }
+
+  .alert__more {
     display: flex;
     align-items: center;
     min-height: calc(28 * var(--u));
@@ -89,52 +191,116 @@ const href = url(routes.alertWebsites);
     line-height: calc(16 * var(--u));
     letter-spacing: 0.08em;
     text-transform: uppercase;
-  }
-
-  .alert__mobile {
-    box-sizing: border-box;
-    display: none;
-    height: calc(32 * var(--u));
-    align-items: center;
-    justify-content: space-between;
-    gap: calc(12 * var(--u));
-    padding: 0 calc(16 * var(--u));
-    font-size: calc(11 * var(--u));
-    line-height: calc(16 * var(--u));
     white-space: nowrap;
   }
 
-  .alert__mobile-text {
-    display: flex;
-    align-items: center;
-    gap: calc(8 * var(--u));
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .alert__mobile-more {
-    font-family: var(--font-mono);
-    font-size: calc(10 * var(--u));
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  /* The whole bar is clickable: the Read more link stretches over it */
+  .alert__more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   @media (max-width: 1100px) {
-    .alert__desktop {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    .alert__inner {
+      grid-template-columns: auto 1fr auto;
     }
   }
 
+  /* Mobile: no tag, the dot sits before the message, which can wrap */
   @media (max-width: 640px) {
-    .alert__desktop {
+    .alert__inner {
+      grid-template-columns: 1fr auto;
+      gap: calc(12 * var(--u));
+      padding: calc(6 * var(--u)) calc(16 * var(--u));
+      font-size: calc(11 * var(--u));
+      line-height: calc(16 * var(--u));
+    }
+
+    .alert__tag,
+    .alert__copy--desktop {
       display: none;
     }
 
-    .alert__mobile {
-      display: flex;
+    .alert__dot--mobile,
+    .alert__copy--mobile {
+      display: block;
+    }
+
+    .alert__slide {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .alert__end {
+      gap: calc(4 * var(--u));
+    }
+
+    .alert__more {
+      font-size: calc(10 * var(--u));
+      letter-spacing: 0.06em;
     }
   }
 </style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-alert]');
+  if (bar) {
+    const slides = Array.from(bar.querySelectorAll<HTMLElement>('[data-alert-slide]'));
+    const picks = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-alert-pick]'));
+    const more = bar.querySelector<HTMLAnchorElement>('[data-alert-more]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = 'cubic-bezier(0.77, 0, 0.175, 1)';
+    const here = location.pathname.replace(/\/?$/, '/');
+    const pathOf = (href: string) => new URL(href, location.href).pathname.replace(/\/?$/, '/');
+    let current = 0;
+
+    const markCurrentPage = () => {
+      if (!more) return;
+      if (pathOf(more.href) === here) more.setAttribute('aria-current', 'page');
+      else more.removeAttribute('aria-current');
+    };
+
+    const show = (n: number, animate: boolean) => {
+      if (n === current) return;
+      const prev = slides[current];
+      const next = slides[n];
+      current = n;
+
+      prev.removeAttribute('data-current');
+      prev.setAttribute('aria-hidden', 'true');
+      next.setAttribute('data-current', '');
+      next.removeAttribute('aria-hidden');
+      picks.forEach((p, i) => p.setAttribute('aria-pressed', String(i === n)));
+      if (more && next.dataset.href) more.href = next.dataset.href;
+      markCurrentPage();
+
+      if (animate && !reduced.matches) {
+        // The new message slides up from below while the old one leaves upwards
+        prev.setAttribute('data-leaving', '');
+        prev
+          .animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 600, easing: ease })
+          .finished.finally(() => prev.removeAttribute('data-leaving'));
+        next.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 600, easing: ease });
+      }
+    };
+
+    // Start on the alert for this page, when on one of the alert pages
+    const start = slides.findIndex((s) => s.dataset.href && pathOf(s.dataset.href) === here);
+    if (start > 0) show(start, false);
+    markCurrentPage();
+
+    picks.forEach((pick, i) => pick.addEventListener('click', () => show(i, true)));
+
+    // Auto-rotate every 6 seconds; paused while hovered or focused, off with reduced motion
+    let paused = false;
+    bar.addEventListener('pointerenter', () => (paused = true));
+    bar.addEventListener('pointerleave', () => (paused = false));
+    bar.addEventListener('focusin', () => (paused = true));
+    bar.addEventListener('focusout', () => (paused = false));
+    window.setInterval(() => {
+      if (paused || reduced.matches || document.hidden) return;
+      show((current + 1) % slides.length, true);
+    }, 6000);
+  }
+</script>

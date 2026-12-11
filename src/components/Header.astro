@@ -35,7 +35,7 @@ const cur = (on: boolean) => (on ? 'page' : undefined);
 const initialState = mode === 'solid' ? 'solid' : 'clear';
 ---
 
-<header class="site-header" data-header data-mode={mode} data-state={initialState}>
+<header class="site-header" data-header data-mode={mode} data-state={initialState} data-tone={mode === 'solid' ? 'light' : 'dark'}>
   <slot />
   <div class="site-header__bar">
     <a class="site-header__home" href={url(routes.home)} aria-label="Brightway home">
@@ -44,7 +44,6 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     </a>
 
     <nav class="pill" aria-label="Main">
-      <a class="pill__link" href={url(routes.home)} aria-current={cur(section === 'home')}>Home</a>
       <div class="dd" data-dd>
         <button
           class="pill__link dd__toggle"
@@ -89,9 +88,6 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
   </div>
 
   <nav class="mmenu" id="mobile-menu" aria-label="Main" data-menu hidden>
-    <a class="mmenu__link" href={url(routes.home)} aria-current={cur(section === 'home')}>
-      Home{section === 'home' && <span class="mmenu__dot" aria-hidden="true"></span>}
-    </a>
     <div class="mmenu__group">
       <span class="mmenu__heading">Products</span>
       {
@@ -148,13 +144,8 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     padding: calc(20 * var(--u)) calc(32 * var(--u));
   }
 
-  .site-header[data-state='solid'] {
-    background: var(--base);
-  }
-
-  .site-header[data-state='split'] {
-    background: linear-gradient(90deg, transparent 50%, var(--base) 50%);
-  }
+  /* No bar background: the pill nav and buttons carry their own fills.
+     The logo switches colour with what is behind it (data-tone, set by script). */
 
   .site-header__home {
     display: flex;
@@ -166,14 +157,14 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     width: auto;
   }
 
-  /* Light (white) logo over imagery, dark logo on the solid bar */
+  /* White logo on dark backgrounds, dark logo on light ones */
   .logo--dark,
-  .site-header[data-state='solid'] .logo--light,
+  .site-header[data-tone='light'] .logo--light,
   .site-header.is-menu-open .logo--light {
     display: none;
   }
 
-  .site-header[data-state='solid'] .logo--dark,
+  .site-header[data-tone='light'] .logo--dark,
   .site-header.is-menu-open .logo--dark {
     display: block;
   }
@@ -559,6 +550,9 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
       }
       header.dataset.state = state;
 
+      // Logo colour: on phones the scrolled header has a white fade, elsewhere it follows the page behind the logo
+      header.dataset.tone = !desktopQuery.matches && state !== 'clear' ? 'light' : toneBehindLogo();
+
       // Hide on scroll down, show on scroll up (the "headroom" pattern).
       // Always shown near the top of the page, and while a menu is open or a header link has focus.
       const delta = y - lastY;
@@ -574,14 +568,56 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
         header.removeAttribute('data-hidden');
       }
       if (Math.abs(delta) > 6 || busy) lastY = y;
+
+      // Height of the header while it is in view, for things that stick below it (home product cards)
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+      document.documentElement.style.setProperty(
+        '--header-offset',
+        `${header.hasAttribute('data-hidden') ? 0 : header.offsetHeight}px`
+      );
+    };
+
+    /** 'dark' or 'light': what is behind the middle of the logo. Images count as dark. */
+    const logoLink = header.querySelector<HTMLElement>('.site-header__home');
+    const toneBehindLogo = () => {
+      if (!logoLink) return 'light';
+      const r = logoLink.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const yy = Math.max(0, r.top + r.height / 2);
+      for (const el of document.elementsFromPoint(x, yy)) {
+        if (header.contains(el)) continue;
+        if (el instanceof HTMLIFrameElement) return 'light';
+        if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement) return 'dark';
+        const cs = getComputedStyle(el);
+        if (cs.opacity === '0' || cs.visibility === 'hidden') continue;
+        const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
+        if (!m) continue;
+        const [r0, g0, b0, a0 = '1'] = m[1].split(/[ ,/]+/).filter(Boolean);
+        if (parseFloat(a0) < 0.5) continue;
+        const lum = (0.2126 * +r0 + 0.7152 * +g0 + 0.0722 * +b0) / 255;
+        return lum < 0.5 ? 'dark' : 'light';
+      }
+      return 'light';
     };
     let lastY = window.scrollY || 0;
 
+    let queued = false;
+    const requestUpdate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', update);
     // Keyboard users tabbing into a hidden header bring it back
     header.addEventListener('focusin', update);
+
+    const motionOn = () =>
+      document.documentElement.classList.contains('motion') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- Products dropdown: hover, click and keyboard ---------- */
     const dd = header.querySelector<HTMLElement>('[data-dd]');
@@ -595,19 +631,56 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
 
       const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
 
+      // Opens with a short drop and fade, items following one after another; closes with a quick fade
+      let panelAnim: Animation | null = null;
       const open = (by: 'hover' | 'click') => {
         window.clearTimeout(closeTimer);
         openedBy = by;
+        if (toggle.getAttribute('aria-expanded') === 'true' && !panel.hidden && !panelAnim) return;
         toggle.setAttribute('aria-expanded', 'true');
+        panelAnim?.cancel();
+        panelAnim = null;
         panel.hidden = false;
+        if (motionOn()) {
+          panel.animate(
+            [
+              { opacity: 0, transform: 'translateY(-8px)', clipPath: 'inset(0 0 100% 0 round 8px)' },
+              { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0 round 8px)' }
+            ],
+            { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+          items().forEach((item, i) =>
+            item.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], {
+              duration: 320,
+              delay: 60 + i * 40,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'backwards'
+            })
+          );
+        }
       };
 
       const close = (returnFocus = false) => {
         window.clearTimeout(closeTimer);
         openedBy = null;
         toggle.setAttribute('aria-expanded', 'false');
-        panel.hidden = true;
         if (returnFocus) toggle.focus();
+        if (!motionOn() || panel.hidden) {
+          panel.hidden = true;
+          return;
+        }
+        panelAnim?.cancel();
+        const anim = panel.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-4px)' }], {
+          duration: 160,
+          easing: 'ease-in'
+        });
+        panelAnim = anim;
+        anim.onfinish = () => {
+          if (panelAnim === anim) {
+            panel.hidden = true;
+            panelAnim = null;
+          }
+        };
       };
 
       const focusItem = (index: number) => {
@@ -693,21 +766,66 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
           (el) => el.offsetParent !== null
         );
 
+      // The white panel drops down from under the bar, then the links rise in one after another.
+      // Closing pulls the panel back up.
+      let menuAnim: Animation | null = null;
       const setMenu = (openMenu: boolean, returnFocus = false) => {
         menuToggle.setAttribute('aria-expanded', String(openMenu));
         menuToggle.setAttribute('aria-label', openMenu ? 'Close menu' : 'Menu');
-        menu.hidden = !openMenu;
-        header.classList.toggle('is-menu-open', openMenu);
-        document.documentElement.classList.toggle('menu-open', openMenu);
         if (!openMenu && returnFocus) menuToggle.focus();
+        menuAnim?.cancel();
+        menuAnim = null;
+
+        const finishClose = () => {
+          menu.hidden = true;
+          header.classList.remove('is-menu-open');
+          document.documentElement.classList.remove('menu-open');
+        };
+
+        if (openMenu) {
+          menu.hidden = false;
+          header.classList.add('is-menu-open');
+          document.documentElement.classList.add('menu-open');
+          if (!motionOn()) return;
+          const barBottom = menu.getBoundingClientRect().top - header.getBoundingClientRect().top;
+          const rest = Math.max(0, header.offsetHeight - barBottom);
+          menuAnim = header.animate([{ clipPath: `inset(0 0 ${rest}px 0)` }, { clipPath: 'inset(0 0 0 0)' }], {
+            duration: 560,
+            easing: 'cubic-bezier(0.77, 0, 0.175, 1)'
+          });
+          Array.from(menu.children).forEach((child, i) =>
+            (child as HTMLElement).animate(
+              [
+                { opacity: 0, transform: 'translateY(24px)' },
+                { opacity: 1, transform: 'none' }
+              ],
+              { duration: 600, delay: 220 + i * 70, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+            )
+          );
+        } else {
+          if (!motionOn() || menu.hidden) return finishClose();
+          const barBottom = menu.getBoundingClientRect().top - header.getBoundingClientRect().top;
+          const rest = Math.max(0, header.offsetHeight - barBottom);
+          const anim = header.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: `inset(0 0 ${rest}px 0)` }], {
+            duration: 420,
+            easing: 'cubic-bezier(0.77, 0, 0.175, 1)'
+          });
+          menuAnim = anim;
+          anim.onfinish = () => {
+            if (menuAnim === anim) {
+              menuAnim = null;
+              finishClose();
+            }
+          };
+        }
       };
 
       menuToggle.addEventListener('click', () => {
-        setMenu(menu.hidden);
+        setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
       });
 
       header.addEventListener('keydown', (e) => {
-        if (menu.hidden) return;
+        if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
         if (e.key === 'Escape') {
           e.preventDefault();
           setMenu(false, true);

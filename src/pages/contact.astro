@@ -16,7 +16,7 @@ import { brochurePath, url } from '../lib/site';
         </p>
         <a class="brochure" href={url(brochurePath)} target="_blank" rel="noopener">
           <span class="brochure__text">Interested in learning more about us? Download our company brochure here.</span>
-          <span class="brochure__box">
+          <span class="brochure__box fx-fill" style="--fill-hover: var(--primary-200)">
             <span>Download Now</span>
             <span class="brochure__icon"><Icon name="download" /></span>
           </span>
@@ -31,7 +31,8 @@ import { brochurePath, url } from '../lib/site';
   .contact {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    /* Stretch so the intro column is as tall as the form and the brochure card can sit at its foot */
+    align-items: stretch;
     gap: calc(64 * var(--u)) calc(96 * var(--u));
     padding: calc(180 * var(--u)) calc(32 * var(--u)) calc(128 * var(--u));
   }
@@ -59,7 +60,8 @@ import { brochurePath, url } from '../lib/site';
     flex-direction: column;
     justify-content: space-between;
     gap: calc(32 * var(--u));
-    margin-top: calc(32 * var(--u));
+    /* Pushed to the bottom of the column: its bottom edge lines up with the Submit button */
+    margin-top: auto;
     padding: calc(16 * var(--u));
     border-radius: calc(8 * var(--u));
     background: var(--primary-50);
@@ -85,6 +87,17 @@ import { brochurePath, url } from '../lib/site';
     background: rgba(80, 125, 240, 0.12);
     font-size: calc(20 * var(--u));
     line-height: calc(30 * var(--u));
+  }
+
+  /* The fill also runs when the visitor hovers anywhere on the card, since the whole card is the link */
+  .brochure:hover .brochure__box::before,
+  .brochure:focus-visible .brochure__box::before {
+    transform: scaleY(1);
+    transform-origin: center bottom;
+  }
+
+  .brochure:hover {
+    opacity: 1;
   }
 
   .brochure__icon {

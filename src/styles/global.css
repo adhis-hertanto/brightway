@@ -192,6 +192,12 @@ p {
   height: var(--alert-space, calc(var(--alert-h) - 1px));
 }
 
+/* Full-screen heroes start at the very top of the page, behind the alert bar,
+   so they fill exactly one screen and nothing is cut off at the bottom */
+.under-alert {
+  margin-top: calc(-1 * var(--alert-space, calc(var(--alert-h) - 1px)));
+}
+
 /* Lock page scroll while the mobile menu is open */
 html.menu-open,
 html.menu-open body {

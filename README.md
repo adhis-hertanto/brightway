@@ -70,6 +70,9 @@ All motion lives in `src/scripts/motion.ts`, `src/scripts/disclosure.ts` and the
 | Mask slide | Product gallery thumbnails, Map / Photo switch | `maskIn()` from `motion.ts`: the new view is revealed from the bottom up. |
 | Page transitions | Every link between pages | Pure CSS cross-document View Transitions in `global.css`: the new page wipes up from the bottom. Browsers without support (currently Firefox) navigate as normal. |
 | Footer curtain | Every page | The page content (`.page`) scrolls up off the footer, which waits behind it. Only used when the footer fits in the viewport, so not on phones. |
+| Header | Every page | Hides on scroll down, returns on scroll up. No background on desktop: the logo turns white or dark to match what is behind it. |
+| Scam alert bar | Top of the header | Rotates the three alerts every 6 seconds (paused on hover or focus). Read more, and the whole bar, lead to the alert on show. Copy for alerts 2 and 3 is in `src/components/AlertBar.astro`. |
+| Products dropdown and mobile menu | Header | The dropdown drops and fades in. The mobile menu panel slides down and its links follow one after another. |
 | Button hover | Filled buttons with the `fx-fill` class | A darker fill slides up from the bottom. Set `--fill-hover` to change its colour. |
 
 Heroes are the full height of the viewport (`100svh`), with a minimum height so the content always fits.
