@@ -32,7 +32,9 @@ const { title, headerMode = 'overlay', section, product, alertCurrent = false } 
   <body>
     <AlertBar current={alertCurrent} />
     <Header mode={headerMode} section={section} product={product} />
-    <slot />
+    <div class="page" data-page>
+      <slot />
+    </div>
     <Footer />
     <script>
       import '../scripts/motion';

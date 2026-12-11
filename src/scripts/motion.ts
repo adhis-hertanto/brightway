@@ -6,11 +6,15 @@
  * inline script in BaseLayout before first paint, so content is never hidden
  * when scripts do not run.
  *
+ *   Page transitions are pure CSS (cross-document View Transitions, see global.css).
+ *
  *   1. Appear on scroll: text blocks, buttons and images fade and rise (images
  *      fade and settle from a slight zoom) as they enter the viewport.
  *   2. Hero parallax: on sections marked [data-parallax] the image stays put,
  *      the content scrolls at a slower speed and a dark overlay fades in.
- *   3. maskIn(): the mask slide used by the product gallery and the
+ *   3. Footer curtain: the page slides up to uncover the footer, which sits
+ *      fixed behind it. Only used when the footer fits in the viewport.
+ *   4. maskIn(): the mask slide used by the product gallery and the
  *      Map / Photo switch.
  */
 
@@ -35,7 +39,8 @@ const TEXT = 'h1, h2, h3, h4, p, .label, form, ul, ol, dl, table, iframe';
 const BLOCKS = 'a, button';
 
 function setUpReveal() {
-  const scopes = Array.from(document.querySelectorAll<HTMLElement>('main, footer'));
+  // The footer is left out: the curtain reveal is its entrance.
+  const scopes = Array.from(document.querySelectorAll<HTMLElement>('[data-page]'));
   const tagged: HTMLElement[] = [];
 
   // Elements this close to the end of the page could never cross the trigger line, so they are left as they are
@@ -121,7 +126,19 @@ function setUpParallax() {
   window.addEventListener('resize', request);
 }
 
+/* ---------- 3. Footer curtain ---------- */
+
+function setUpCurtain() {
+  const footer = document.querySelector<HTMLElement>('.footer');
+  if (!footer) return;
+  const root = document.documentElement;
+  const check = () => root.classList.toggle('has-curtain', footer.offsetHeight < window.innerHeight * 0.9);
+  check();
+  window.addEventListener('resize', check);
+}
+
 if (!reducedMotion()) {
+  setUpCurtain();
   setUpReveal();
   setUpParallax();
 }

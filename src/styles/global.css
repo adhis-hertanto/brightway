@@ -287,3 +287,68 @@ html.menu-open body {
   transform: scaleY(1);
   transform-origin: center bottom;
 }
+
+/* Footer curtain reveal (see src/scripts/motion.ts): the page content is a
+   panel that scrolls up and off the footer, which waits behind it. */
+.has-curtain .page {
+  position: relative;
+  z-index: 1;
+  background: var(--base);
+  box-shadow: 0 calc(24 * var(--u)) calc(48 * var(--u)) rgba(5, 13, 36, 0.35);
+}
+
+.has-curtain .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
+
+/* Page transitions: browsers that support cross-document View Transitions
+   wipe the new page up from the bottom while the old one drifts up and dims.
+   Other browsers navigate as normal. The header and alert bar stay in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .alert {
+    view-transition-name: alert-bar;
+  }
+
+  ::view-transition-group(root) {
+    background: #050d24;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 0.7s var(--ease-mask) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 0.8s var(--ease-mask) both;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-group(alert-bar) {
+    animation-duration: 0.4s;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0.35;
+    transform: translateY(-8%);
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
