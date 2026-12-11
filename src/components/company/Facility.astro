@@ -16,14 +16,12 @@ interface Props {
   query: string;
   /** Address line shown beside the map (omitted when the artboard has no real address). */
   address?: string;
-  /** Show the "Directions" link (only where the artboard has a Google Maps link). */
-  directions?: boolean;
   photo: ImageMetadata;
   photoAlt: string;
   open?: boolean;
 }
 
-const { id, name, paragraphs, query, address, directions = false, photo, photoAlt, open = false } = Astro.props;
+const { id, name, paragraphs, query, address, photo, photoAlt, open = false } = Astro.props;
 const panelId = `${id}-panel`;
 ---
 
@@ -60,17 +58,6 @@ const panelId = `${id}-panel`;
         address && (
           <div class="fac__where" data-pane="map">
             <span class="fac__address">{address}</span>
-            {directions && (
-              <a
-                class="fac__directions fx-fill"
-                href={`https://www.google.com/maps/search/?api=1&query=${query}`}
-                target="_blank"
-                rel="noopener"
-              >
-                Directions
-                <Icon name="arrow" />
-              </a>
-            )}
           </div>
         )
       }
@@ -197,23 +184,6 @@ const panelId = `${id}-panel`;
     max-width: calc(360 * var(--u));
     font-size: calc(18 * var(--u));
     line-height: calc(28 * var(--u));
-  }
-
-  .fac__directions {
-    display: flex;
-    align-items: center;
-    gap: calc(12 * var(--u));
-    min-height: calc(44 * var(--u));
-    padding: 0 calc(20 * var(--u));
-    border-radius: calc(6 * var(--u));
-    background: var(--primary-700);
-    color: var(--white);
-    text-decoration: none;
-    font-size: calc(15 * var(--u));
-  }
-
-  .fac__directions:hover {
-    color: var(--white);
   }
 
   @media (max-width: 640px) {

@@ -317,14 +317,21 @@ const others = catalog.filter((c) => c.key !== product);
     min-width: 0;
   }
 
+  /* The top block (chip, heading, text, facts, Contact Us) fills exactly one screen beside the gallery.
+     It starts behind the alert bar like the gallery, clears the header with the designed 30u gap, and on
+     short screens everything inside scales down together (a smaller local --u) so it always fits. */
   .intro {
+    --u: min(clamp(0.85px, calc(100vw / 1440), 1.5px), calc((100svh - var(--header-h, 130px)) / 690));
     box-sizing: border-box;
-    min-height: 100vh;
-    max-height: calc(1200 * var(--u));
+    height: 100vh;
+    height: 100svh;
+    margin-top: calc(-1 * var(--alert-space, calc(var(--alert-h) - 1px)));
     display: flex;
     flex-direction: column;
     gap: calc(32 * var(--u));
-    padding: calc(160 * var(--u)) calc(32 * var(--u)) calc(64 * var(--u)) calc(64 * var(--u));
+    padding: calc(var(--header-h, 130px) + calc(30 * var(--u))) calc(32 * var(--u-page)) calc(64 * var(--u)) calc(64 * var(--u-page));
+    /* Side padding stays on the page grid so the Contact Us card lines up with the header button */
+    --u-page: clamp(0.85px, calc(100vw / 1440), 1.5px);
   }
 
   .intro__main {
@@ -518,8 +525,15 @@ const others = catalog.filter((c) => c.key !== product);
       max-height: none;
     }
 
+
+  }
+
+  /* Tablet widths where the details stack under the gallery: one screen tall, scaled to fit */
+  @media (min-width: 641px) and (max-width: 951px) {
     .intro {
-      min-height: calc(720 * var(--u));
+      --u: min(clamp(0.85px, calc(100vw / 1440), 1.5px), calc(100svh / 830));
+      margin-top: 0;
+      padding-top: calc(160 * var(--u));
     }
   }
 
@@ -540,9 +554,10 @@ const others = catalog.filter((c) => c.key !== product);
       height: calc(64 * var(--u));
     }
 
+    /* Phones: natural height, it already fits on one screen */
     .intro {
-      min-height: 0;
-      max-height: none;
+      --u: clamp(0.82px, calc(100vw / 390), 1.2px);
+      height: auto;
       padding: calc(32 * var(--u)) calc(16 * var(--u));
     }
 
