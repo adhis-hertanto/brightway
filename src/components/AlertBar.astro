@@ -207,12 +207,12 @@ const alerts = [
     }
   }
 
-  /* Mobile: no tag, the dot sits before the message, which can wrap */
+  /* Mobile: no tag, the dot sits before the message, which stays on one line and is cut off with an ellipsis */
   @media (max-width: 640px) {
     .alert__inner {
       grid-template-columns: 1fr auto;
       gap: calc(12 * var(--u));
-      padding: calc(6 * var(--u)) calc(16 * var(--u));
+      padding: 0 calc(16 * var(--u));
       font-size: calc(11 * var(--u));
       line-height: calc(16 * var(--u));
     }
@@ -227,9 +227,21 @@ const alerts = [
       display: block;
     }
 
+    .alert__slides,
+    .alert__slide {
+      min-width: 0;
+    }
+
     .alert__slide {
       justify-content: flex-start;
       text-align: left;
+    }
+
+    .alert__slide > span:not(.alert__dot) {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     .alert__end {
