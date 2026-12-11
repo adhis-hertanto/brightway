@@ -522,7 +522,12 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     /* ---------- Alert bar space, and solid or clear state ---------- */
     // The alert bar sits at the top of the fixed header. The page keeps a space of the same height under it.
     if (alertBar) {
-      const setSpace = () => document.documentElement.style.setProperty('--alert-space', `${alertBar.offsetHeight}px`);
+      // Exact height, rounded down to a device pixel, so the page never shows a sliver of white under the bar
+      const setSpace = () => {
+        const dpr = window.devicePixelRatio || 1;
+        const h = Math.floor(alertBar.getBoundingClientRect().height * dpr) / dpr;
+        document.documentElement.style.setProperty('--alert-space', `${h}px`);
+      };
       setSpace();
       new ResizeObserver(setSpace).observe(alertBar);
     }

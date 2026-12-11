@@ -189,7 +189,7 @@ p {
 
 /* Space under the fixed alert bar (its height is measured by the header script) */
 .alert-space {
-  height: var(--alert-space, var(--alert-h));
+  height: var(--alert-space, calc(var(--alert-h) - 1px));
 }
 
 /* Lock page scroll while the mobile menu is open */
