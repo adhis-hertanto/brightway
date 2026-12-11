@@ -13,7 +13,7 @@ import logoDark from '../assets/logos/brightway-logo.png';
 import logoLight from '../assets/logos/brightway-logo-light.png';
 import { routes, url, type RouteKey } from '../lib/site';
 
-export type NavSection = 'home' | 'products' | 'company' | 'certifications';
+export type NavSection = 'home' | 'products' | 'about' | 'certifications';
 
 interface Props {
   mode?: 'overlay' | 'product' | 'solid';
@@ -67,7 +67,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
           }
         </div>
       </div>
-      <a class="pill__link fx-fill" href={url(routes.about)} aria-current={cur(section === 'company')}>Company</a>
+      <a class="pill__link fx-fill" href={url(routes.about)} aria-current={cur(section === 'about')}>About Us</a>
       <a class="pill__link fx-fill" href={url(routes.certifications)} aria-current={cur(section === 'certifications')}>Certifications</a>
     </nav>
 
@@ -99,8 +99,8 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
         ))
       }
     </div>
-    <a class="mmenu__link" href={url(routes.about)} aria-current={cur(section === 'company')}>
-      Company{section === 'company' && <span class="mmenu__dot" aria-hidden="true"></span>}
+    <a class="mmenu__link" href={url(routes.about)} aria-current={cur(section === 'about')}>
+      About Us{section === 'about' && <span class="mmenu__dot" aria-hidden="true"></span>}
     </a>
     <a class="mmenu__link" href={url(routes.certifications)} aria-current={cur(section === 'certifications')}>
       Certifications{section === 'certifications' && <span class="mmenu__dot" aria-hidden="true"></span>}
