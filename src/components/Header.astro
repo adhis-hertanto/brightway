@@ -124,6 +124,20 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     top: var(--header-top, var(--alert-h));
   }
 
+  /* Hidden while scrolling down, back as soon as the visitor scrolls up (see script) */
+  .site-header[data-hidden] {
+    transform: translateY(calc(-100% - var(--header-top, 0px) - calc(32 * var(--u))));
+  }
+
+  :global(.motion) .site-header {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.motion) .site-header[data-hidden] {
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
   .site-header__bar {
     box-sizing: border-box;
     display: flex;
@@ -533,11 +547,30 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
         }
       }
       header.dataset.state = state;
+
+      // Hide on scroll down, show on scroll up (the "headroom" pattern).
+      // Always shown near the top of the page, and while a menu is open or a header link has focus.
+      const delta = y - lastY;
+      const busy =
+        header.classList.contains('is-menu-open') ||
+        header.querySelector('[aria-expanded="true"]') !== null ||
+        header.contains(document.activeElement);
+      if (busy || y <= alertH + header.offsetHeight) {
+        header.removeAttribute('data-hidden');
+      } else if (delta > 6) {
+        header.setAttribute('data-hidden', '');
+      } else if (delta < -6) {
+        header.removeAttribute('data-hidden');
+      }
+      if (Math.abs(delta) > 6 || busy) lastY = y;
     };
+    let lastY = window.scrollY || 0;
 
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    // Keyboard users tabbing into a hidden header bring it back
+    header.addEventListener('focusin', update);
 
     /* ---------- Products dropdown: hover, click and keyboard ---------- */
     const dd = header.querySelector<HTMLElement>('[data-dd]');
