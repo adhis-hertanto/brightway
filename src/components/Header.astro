@@ -569,12 +569,8 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
       }
       if (Math.abs(delta) > 6 || busy) lastY = y;
 
-      // Height of the header while it is in view, for things that stick below it (home product cards)
+      // Height of the header, used by the product page intro to clear it
       document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
-      document.documentElement.style.setProperty(
-        '--header-offset',
-        `${header.hasAttribute('data-hidden') ? 0 : header.offsetHeight}px`
-      );
     };
 
     /** 'dark' or 'light': what is behind the middle of the logo. Images count as dark. */
