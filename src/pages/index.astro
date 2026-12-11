@@ -489,6 +489,9 @@ const products = [
   }
 
   .about__text {
+    /* Slightly narrower than the column so "Klang." is never left alone on the last line */
+    max-width: calc(560 * var(--u));
+    text-wrap: pretty;
     color: var(--ink);
     font-size: calc(24 * var(--u));
     line-height: calc(34 * var(--u));
