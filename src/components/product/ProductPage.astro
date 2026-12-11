@@ -539,8 +539,11 @@ const others = catalog.filter((c) => c.key !== product);
 
   /* Mobile artboard (390) */
   @media (max-width: 640px) {
+    /* Shorter than the screen so the start of the product details shows below the image */
     .gallery {
-      min-height: calc(480 * var(--u));
+      height: calc(100vh - calc(200 * var(--u)));
+      height: calc(100svh - calc(200 * var(--u)));
+      min-height: calc(400 * var(--u));
     }
 
     .gallery__bar {
@@ -558,6 +561,7 @@ const others = catalog.filter((c) => c.key !== product);
     .intro {
       --u: clamp(0.82px, calc(100vw / 390), 1.2px);
       height: auto;
+      margin-top: 0;
       padding: calc(32 * var(--u)) calc(16 * var(--u));
     }
 
