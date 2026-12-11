@@ -1,0 +1,28 @@
+---
+/* False website alert: artboards "AlertWebsites" (1440) and "AlertWebsitesMobile" (390) */
+import AlertPage from '../../components/info/AlertPage.astro';
+---
+
+<AlertPage
+  title="Brightway False website alert"
+  current="websites"
+  heading="Beware of false websites with malicious intentions"
+  lede="Beware of spoofing websites from unscrupulous entities. This is spreading like wildfire across the market, affecting other glove manufacturers and distributors of late."
+>
+  <p>Last updated: Tuesday, 19 Jan 2021 at 5:47 PM</p>
+  <p>Dear Esteemed Business Partners and Clients,</p>
+  <p>Please be informed that we will never change our website domain. Our trusted website domain will always be https://brightwayholdings.com. There has been an upsurge of spoofing websites from unscrupulous entities with malicious intentions. This is spreading like wildfire across the market, affecting other glove manufacturers and distributors of late.</p>
+  <p><strong>We have identified the following examples of false websites:</strong></p>
+  <ul>
+    <li><span class="url">https://brightwayglove.com</span></li>
+    <li><span class="url">https://laglove.919.com</span></li>
+  </ul>
+</AlertPage>
+
+<style>
+  .url {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+</style>

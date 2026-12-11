@@ -1,0 +1,104 @@
+---
+/** Scam alert page shell: BaseLayout, the shared aside with the three alert links, and the article slot. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InfoLayout from './InfoLayout.astro';
+import { routes, url } from '../../lib/site';
+
+interface Props {
+  title: string;
+  heading: string;
+  lede: string;
+  current: 'emails' | 'websites' | 'products';
+}
+
+const { title, heading, lede, current } = Astro.props;
+
+const links = [
+  { key: 'emails', label: 'Scammer alert', href: routes.alertEmails },
+  { key: 'websites', label: 'False website alert', href: routes.alertWebsites },
+  { key: 'products', label: 'Counterfeit products alert', href: routes.alertProducts }
+] as const;
+---
+
+<BaseLayout title={title} headerMode="solid" alertCurrent={current === 'websites'}>
+  <main>
+    <InfoLayout>
+      <Fragment slot="aside">
+        <div class="intro">
+          <span class="label">Brightway Holdings Alert</span>
+          <h1>{heading}</h1>
+          <p class="intro__lede">{lede}</p>
+        </div>
+        <nav class="alerts" aria-label="Scam alerts">
+          {
+            links.map((l) => (
+              <a class="alerts__link" href={url(l.href)} aria-current={l.key === current ? 'page' : undefined}>
+                {l.key === current && <span class="alerts__dot" aria-hidden="true" />}
+                {l.label}
+              </a>
+            ))
+          }
+        </nav>
+      </Fragment>
+      <slot />
+    </InfoLayout>
+  </main>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .intro__lede {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .alerts {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .alerts__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    color: var(--ink);
+    opacity: 0.6;
+    text-decoration: none;
+    font-size: 18px;
+  }
+
+  .alerts__link[aria-current='page'] {
+    opacity: 1;
+  }
+
+  .alerts__link:hover {
+    color: var(--ink);
+    opacity: 0.6;
+  }
+
+  .alerts__link[aria-current='page']:hover {
+    opacity: 1;
+  }
+
+  .alerts__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @media (max-width: 640px) {
+    .intro__lede {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

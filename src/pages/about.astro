@@ -1,0 +1,282 @@
+---
+/* About Us: artboards "About" (1440) and "AboutMobile" (390) */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/company/PageHero.astro';
+import Facility from '../components/company/Facility.astro';
+import FeatureBand from '../components/company/FeatureBand.astro';
+import { routes, url } from '../lib/site';
+
+import factoryFloor from '../assets/about/factory-floor.png';
+import gloveFormers from '../assets/about/glove-formers.png';
+import colleaguesTable from '../assets/about/colleagues-table.png';
+import colleaguesWindows from '../assets/about/colleagues-windows.png';
+import facilityHoldings from '../assets/about/facility-brightway-holdings.png';
+import facilityCleanroom from '../assets/about/facility-brightway-cleanroom.png';
+import facilityBiopro from '../assets/about/facility-biopro.png';
+import facilityLaglove from '../assets/about/facility-laglove.png';
+import inspection from '../assets/shared/cleanroom-inspection.png';
+
+const gallery = [
+  { src: gloveFormers, alt: 'Glove formers on the production line', pos: '70% 50%' },
+  { src: colleaguesTable, alt: 'Colleagues reviewing gloves around a table', pos: '50% 50%' },
+  { src: colleaguesWindows, alt: 'Two colleagues laughing as they walk past blue windows', pos: '50% 50%' }
+];
+
+const facilities = [
+  {
+    id: 'fac-holdings',
+    name: 'Brightway Holdings Sdn Bhd',
+    paragraphs: [
+      'Incorporated in 1988, Brightway Holdings produces a full range of natural and synthetic gloves and markets them globally for medical, industrial and cleanroom applications. Brightway, which commenced its manufacturing operations with 4 production lines in 1991, is located at Batu Belah, Klang, close to Port Klang. In addition, it has a second factory at Bestari Jaya (Batang Berjuntai) and a third factory at Chemor, Perak.',
+      "These three factories have a cumulative production of 70 million gloves per month, mostly of the specialty types, with the support of 900 employees. Brightway is the group's administrative, testing, and research and development centre. Our strength is our ability to meet customer specifications and provide a wide range of products in line with the quality requirements and market demands of our customers."
+    ],
+    query: 'Brightway+Holdings+Sdn+Bhd%2C+Lot+1559%2C+Jalan+Istimewa%2C+Batu+Belah%2C+42100+Klang%2C+Selangor',
+    address: 'Lot 1559, Jalan Istimewa, Batu Belah, Klang, 42100, Selangor, Malaysia',
+    directions: true,
+    photo: facilityHoldings,
+    photoAlt: 'Brightway Holdings Sdn Bhd building',
+    open: true
+  },
+  {
+    id: 'fac-cleanroom',
+    name: 'Brightway Cleanroom',
+    paragraphs: [
+      'Brightway takes pride in its state-of-the-art cleanroom facility, which is capable of processing latex and nitrile gloves to Class 100 and Class 10. The cleanroom is equipped with an RO-DI water system that produces consistent high-purity DI water of 18 megohms. The raised flooring and ULPA filters ensure that Class 10 standards are achieved within the cleanroom.',
+      'All gloves processed within the cleanroom are tested for non-volatile residue. Liquid particle count is tested using a 0.5 micron (μ) particle counter. Anions and cations are tested with an ion chromatograph, and zinc content is tested using a spectrophotometer.'
+    ],
+    // The artboard has no maps link and its address is a placeholder, so the facility name is the query.
+    query: 'Brightway+Cleanroom',
+    photo: facilityCleanroom,
+    photoAlt: 'Brightway Cleanroom building'
+  },
+  {
+    id: 'fac-biopro',
+    name: 'Biopro (M) Sdn Bhd',
+    paragraphs: [
+      'Biopro started operating in 1988. It houses 17 production lines, including 7 state-of-the-art double former lines, with an output of 113 million pieces per month. Located at Kawasan Perindustrian Sultan Hishamuddin, Port Klang, Selangor, it is also equipped to slip sheet, pack and load containers.'
+    ],
+    query: 'Biopro+%28M%29+Sdn+Bhd%2C+Kawasan+Perindustrian+Sultan+Hishamuddin%2C+Port+Klang%2C+Selangor',
+    address: 'Kawasan Perindustrian Sultan Hishamuddin, Port Klang, Selangor',
+    directions: true,
+    photo: facilityBiopro,
+    photoAlt: 'Biopro (M) Sdn Bhd building'
+  },
+  {
+    id: 'fac-laglove',
+    name: 'Laglove (M) Sdn Bhd',
+    paragraphs: [
+      'Incorporated in 1991 and located in Kajang, Selangor, Laglove has 9 production lines with an output of 47 million pieces per month, producing mostly cleanroom and EMS (mostly UL / NFPA certified) gloves in nitrile and natural latex. Nitrile sheaths and shoe covers are also produced in this facility.'
+    ],
+    query: 'Laglove+%28M%29+Sdn+Bhd%2C+Kajang%2C+Selangor',
+    address: 'Kajang, Selangor',
+    directions: true,
+    photo: facilityLaglove,
+    photoAlt: 'Laglove (M) Sdn Bhd building'
+  }
+];
+---
+
+<BaseLayout title="Brightway About Us" section="company" headerMode="overlay">
+  <main>
+    <PageHero
+      title="About Us"
+      text="Collectively achieving greater heights and sustainable growth over the years. We have always strived to be better and deliver on our promises to our clients."
+      image={factoryFloor}
+      alt="Two Brightway staff discussing equipment on the factory floor"
+      position="60% 35%"
+      titleMin={56}
+      titleMobile={48}
+      shade="about"
+    />
+
+    <section class="who">
+      <h2 class="label who__label">Who we are</h2>
+      <p class="who__text">
+        Brightway Group comprises Brightway Holdings Sdn. Bhd. as its Corporate and Administrative Centre, and Laglove (M) Sdn. Bhd. and Biopro (M) Sdn. Bhd. as its main production facilities. The group has a total of 52 lines and is capable of producing 340 million gloves per month.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">52</div>
+          <div class="label stat__label">Lines</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">340<span class="stat__unit">million</span></div>
+          <div class="label stat__label">Gloves produced per month</div>
+        </div>
+      </div>
+      <div class="gallery">
+        {
+          gallery.map((g) => (
+            <div class="gallery__item">
+              <Img src={g.src} alt={g.alt} class="gallery__img" style={`object-position: ${g.pos}`} sizes="(max-width: 640px) 82vw, 33vw" />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="facilities" aria-labelledby="fac">
+      <div class="facilities__head">
+        <h2 id="fac" class="display facilities__title">Our Facilities</h2>
+        <p class="facilities__lede">Our facilities are designed and equipped to produce excellent quality products.</p>
+      </div>
+      <div class="facilities__list">
+        {facilities.map((f) => <Facility {...f} />)}
+      </div>
+    </section>
+
+    <FeatureBand
+      image={inspection}
+      alt="Staff in cleanroom suits inspecting gloves"
+      label="Certificates"
+      title="Enterprise-ready compliance"
+      text="Brightway's quality standards, management systems and exemplary regulatory compliance all contribute to the global success of the company. Our manufacturing plants and the entire manufacturing process are subject to the most stringent quality tests and are regularly checked."
+      href={url(routes.certifications)}
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  .who {
+    padding: 96px 32px;
+  }
+
+  .who__label {
+    margin: 0 0 32px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .who__text {
+    max-width: 1000px;
+    color: var(--ink);
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+    gap: 32px 24px;
+    margin-top: 72px;
+  }
+
+  .stat {
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+    color: var(--ink);
+  }
+
+  .stat__value {
+    font-size: 88px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  .stat__unit {
+    font-size: 40px;
+    margin-left: 8px;
+  }
+
+  .stat__label {
+    margin-top: 24px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-top: 72px;
+  }
+
+  .gallery :global(.gallery__img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 10 / 7;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .facilities {
+    padding: 96px 32px;
+  }
+
+  .facilities__head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .facilities__title {
+    color: var(--ink);
+    font-size: clamp(44px, 6vw, 88px);
+  }
+
+  .facilities__lede {
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+
+  .facilities__list {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 640px) {
+    .who {
+      padding: 56px 16px;
+    }
+
+    .who__text {
+      font-size: 26px;
+    }
+
+    .stats {
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .stat__value {
+      font-size: 64px;
+    }
+
+    .stat__unit {
+      font-size: 28px;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .gallery__item {
+      flex: 0 0 82%;
+      width: 82%;
+    }
+
+    .facilities {
+      padding: 56px 16px;
+    }
+
+    .facilities__head {
+      margin-bottom: 32px;
+    }
+
+    .facilities__title {
+      font-size: 24px;
+    }
+
+    .facilities__lede {
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+</style>

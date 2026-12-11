@@ -1,0 +1,178 @@
+---
+/**
+ * The eight Privacy Policy sections. The design has two forms of the same copy:
+ * numbered headings with anchors on desktop, and a one-open-at-a-time accordion on mobile.
+ * Both are rendered from the same named slots (s1 to s8) and CSS shows one of them.
+ */
+interface Props {
+  sections: { id: string; title: string }[];
+}
+
+const { sections } = Astro.props;
+
+const rendered = await Promise.all(
+  sections.map(async (s) => ({ ...s, html: await Astro.slots.render(s.id) }))
+);
+---
+
+<div class="flat">
+  {
+    rendered.map((s) => (
+      <Fragment>
+        <h2 class="flat__heading" id={s.id}>{s.title}</h2>
+        <Fragment set:html={s.html} />
+      </Fragment>
+    ))
+  }
+</div>
+
+<div class="acc" data-policy-accordion>
+  {
+    rendered.map((s, i) => (
+      <div class="acc__item">
+        <h2 class="acc__heading">
+          <button
+            class="acc__button"
+            type="button"
+            data-disclosure
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`${s.id}-panel`}
+          >
+            <span>{s.title}</span>
+            <svg
+              class="disclosure-icon"
+              aria-hidden="true"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </h2>
+        <div class="acc__panel" id={`${s.id}-panel`} hidden={i !== 0}>
+          <Fragment set:html={s.html} />
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // One section open at a time, as in the design. Runs before the shared toggle (capture phase).
+  document.querySelectorAll<HTMLElement>('[data-policy-accordion]').forEach((group) => {
+    group.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-disclosure]');
+        if (!button || button.getAttribute('aria-expanded') === 'true') return;
+        group.querySelectorAll<HTMLButtonElement>('button[data-disclosure][aria-expanded="true"]').forEach((other) => {
+          other.setAttribute('aria-expanded', 'false');
+          const panel = document.getElementById(other.getAttribute('aria-controls') ?? '');
+          if (panel) panel.hidden = true;
+        });
+      },
+      true
+    );
+  });
+</script>
+
+<style>
+  /* Desktop: the headings and copy sit directly in the article's column */
+  .flat {
+    display: contents;
+  }
+
+  .flat__heading {
+    margin: 40px 0 0;
+    padding-top: 32px;
+    scroll-margin-top: 98px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .flat :global(h3) {
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .flat :global(a),
+  .acc :global(a) {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .acc {
+    display: none;
+  }
+
+  .acc__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .acc__heading {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .acc__button {
+    width: 100%;
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .acc__button svg {
+    flex-shrink: 0;
+  }
+
+  .acc__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px 0 24px;
+  }
+
+  .acc__panel[hidden] {
+    display: none;
+  }
+
+  .acc :global(h3) {
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  @media (max-width: 640px) {
+    .flat {
+      display: none;
+    }
+
+    .acc {
+      display: block;
+    }
+  }
+</style>

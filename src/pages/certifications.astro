@@ -1,0 +1,257 @@
+---
+/* Certifications: artboards "Certifications" (1440) and "CertificationsMobile" (390) */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/company/PageHero.astro';
+import FeatureBand from '../components/company/FeatureBand.astro';
+import { routes, url } from '../lib/site';
+
+import tensileTest from '../assets/certifications/tensile-test.png';
+import colleaguesHallway from '../assets/certifications/colleagues-hallway.png';
+
+interface Cert {
+  name: string;
+  detail?: { text: string; sites: string[]; open?: boolean };
+}
+
+const certs: Cert[] = [
+  { name: 'ISO 9001:2015' },
+  {
+    name: 'ISO 13485:2016',
+    detail: {
+      text: 'Manufacture of non-sterile natural (latex) and synthetic latex (nitrile) examination gloves and sterile surgical gloves',
+      sites: ['Brightway (Plant 1)', 'Laglove', 'Biopro'],
+      open: true
+    }
+  },
+  {
+    name: 'Directive 93/42/EEC on Medical Devices, Annex V',
+    detail: {
+      text: 'Natural (latex) and synthetic latex (nitrile) surgical gloves',
+      sites: ['Brightway (Plant 1)', 'Laglove', 'Biopro']
+    }
+  },
+  {
+    name: 'NextTech Certificate of Compliance',
+    detail: { text: 'ISO 14644 compliance', sites: ['Brightway'] }
+  },
+  {
+    name: 'Medical Device Act 2012 (Act 737) Establishment Licence',
+    detail: { text: 'Manufacturer', sites: ['Brightway', 'Laglove', 'Biopro'] }
+  },
+  { name: 'MDSAP (US, Canada, Japan, Australia, Brazil)' },
+  { name: 'Certified 510(k) Premarket Approval (FDA)' },
+  { name: 'PPE Module D (CE)' },
+  { name: 'SEI NFPA (Registered Facility)' },
+  { name: 'Member of SMETA' }
+];
+---
+
+<BaseLayout title="Brightway Certifications" section="certifications" headerMode="overlay">
+  <main>
+    <PageHero
+      title="Certifications"
+      text="Quality standards, management systems and exemplary regulatory compliance."
+      image={tensileTest}
+      alt="Technician running a tensile test on a glove sample"
+      position="50% 25%"
+      imageStyle="transform: scaleX(-1)"
+      titleMin={48}
+      titleMobile={44}
+      shade="certs"
+    />
+
+    <section class="certs" aria-labelledby="certs">
+      <div class="certs__head">
+        <h2 id="certs" class="display certs__title">Our Certificates</h2>
+        <div class="certs__lede">
+          <p>Our quality standards, management systems and exemplary regulatory compliance all contribute to the global success of the company. Our capabilities have been assessed and certified by the following international governing bodies.</p>
+        </div>
+      </div>
+      <div class="certs__list">
+        {
+          certs.map((c, i) => (
+            <div class="cert">
+              <h3 class="cert__heading">
+                {c.detail ? (
+                  <button
+                    type="button"
+                    class="cert__row cert__toggle"
+                    data-disclosure
+                    aria-expanded={c.detail.open ? 'true' : 'false'}
+                    aria-controls={`cert-${i}`}
+                  >
+                    <span>{c.name}</span>
+                    <Icon name="plus-lg" size={28} strokeWidth={1.4} class="disclosure-icon" />
+                  </button>
+                ) : (
+                  <span class="cert__row">{c.name}</span>
+                )}
+              </h3>
+              {c.detail && (
+                <div class="cert__panel" id={`cert-${i}`} hidden={!c.detail.open}>
+                  <p class="cert__text">{c.detail.text}</p>
+                  <ul class="cert__sites">
+                    {c.detail.sites.map((s) => (
+                      <li>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <FeatureBand
+      image={colleaguesHallway}
+      alt="Two colleagues laughing in an office hallway"
+      label="Company"
+      title="About Brightway"
+      text="Incorporated in 1988, Brightway Holdings produces a full range of natural and synthetic gloves and markets them globally for medical, industrial and cleanroom applications. Brightway, which commenced its manufacturing operations with 4 production lines in 1991, is located at Batu Belah, Klang, close to Port Klang."
+      href={url(routes.about)}
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  .certs {
+    padding: 96px 32px 128px;
+  }
+
+  .certs__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 96px;
+    color: var(--ink);
+  }
+
+  .certs__title {
+    max-width: 640px;
+    font-size: clamp(48px, 7vw, 104px);
+  }
+
+  .certs__lede {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 32px;
+  }
+
+  .certs__lede p {
+    max-width: 420px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .certs__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .cert {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cert__heading {
+    font-weight: 300;
+  }
+
+  .cert__row {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 0;
+    color: var(--ink);
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-align: left;
+  }
+
+  .cert__toggle {
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 300;
+    cursor: pointer;
+  }
+
+  .cert__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 96px;
+    padding: 0 0 40px;
+    color: var(--ink);
+  }
+
+  .cert__panel[hidden] {
+    display: none;
+  }
+
+  .cert__text {
+    flex: 1 1 400px;
+    max-width: 640px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .cert__sites {
+    flex: 1 1 320px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert__sites li {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .certs {
+      padding: 56px 16px 64px;
+    }
+
+    .certs__head {
+      margin-bottom: 40px;
+    }
+
+    .certs__title {
+      font-size: 24px;
+    }
+
+    .certs__lede p {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .cert__row {
+      min-height: 72px;
+      font-size: 20px;
+    }
+
+    .cert__panel {
+      gap: 20px;
+    }
+
+    .cert__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

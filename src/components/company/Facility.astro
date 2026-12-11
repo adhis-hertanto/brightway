@@ -1,0 +1,260 @@
+---
+/**
+ * One facility accordion item (About / AboutMobile).
+ * Accordion toggling comes from the shared disclosure script.
+ * The Map / Photo switch is handled by the script below (map is the default view).
+ */
+import type { ImageMetadata } from 'astro';
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  paragraphs: string[];
+  /** URL-encoded Google Maps query, as used by the artboard's maps link. */
+  query: string;
+  /** Address line shown beside the map (omitted when the artboard has no real address). */
+  address?: string;
+  /** Show the "Directions" link (only where the artboard has a Google Maps link). */
+  directions?: boolean;
+  photo: ImageMetadata;
+  photoAlt: string;
+  open?: boolean;
+}
+
+const { id, name, paragraphs, query, address, directions = false, photo, photoAlt, open = false } = Astro.props;
+const panelId = `${id}-panel`;
+---
+
+<div class="fac" data-facility>
+  <h3 class="fac__heading">
+    <button type="button" class="fac__toggle" data-disclosure aria-expanded={open ? 'true' : 'false'} aria-controls={panelId}>
+      <span>{name}</span>
+      <Icon name="plus-lg" size={28} strokeWidth={1.4} class="disclosure-icon" />
+    </button>
+  </h3>
+  <div class="fac__panel" id={panelId} hidden={!open}>
+    <div class="fac__text">
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="fac__side">
+      <div class="fac__box">
+        <div class="fac__pane" data-pane="map">
+          <iframe
+            class="fac__map"
+            src={`https://maps.google.com/maps?q=${query}&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title={name}></iframe>
+        </div>
+        <div class="fac__pane" data-pane="photo" hidden>
+          <Img src={photo} alt={photoAlt} class="fill-img" sizes="(max-width: 640px) 100vw, 50vw" />
+        </div>
+      </div>
+      <div class="fac__switch" role="group" aria-label="Show map or photo">
+        <button type="button" data-view="map" aria-pressed="true">Map</button>
+        <button type="button" data-view="photo" aria-pressed="false">Photo</button>
+      </div>
+      {
+        address && (
+          <div class="fac__where" data-pane="map">
+            <span class="fac__address">{address}</span>
+            {directions && (
+              <a
+                class="fac__directions"
+                href={`https://www.google.com/maps/search/?api=1&query=${query}`}
+                target="_blank"
+                rel="noopener"
+              >
+                Directions
+                <Icon name="arrow" />
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .fac {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fac__heading {
+    font-weight: 300;
+  }
+
+  .fac__toggle {
+    width: 100%;
+    min-height: 104px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: clamp(28px, 3vw, 42px);
+    letter-spacing: -0.02em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .fac__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 96px;
+    padding: 0 0 48px;
+  }
+
+  .fac__panel[hidden],
+  .fac__pane[hidden],
+  .fac__where[hidden] {
+    display: none;
+  }
+
+  .fac__text {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .fac__side {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fac__box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--primary-50);
+  }
+
+  .fac__pane {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fac__map {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .fac__switch {
+    align-self: flex-start;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .fac__switch button {
+    min-height: 44px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .fac__switch button[aria-pressed='true'] {
+    background: var(--primary-50);
+  }
+
+  .fac__where {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    color: var(--ink);
+  }
+
+  .fac__address {
+    max-width: 360px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .fac__directions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: var(--primary-700);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .fac__directions:hover {
+    color: var(--white);
+  }
+
+  @media (max-width: 640px) {
+    .fac__toggle {
+      min-height: 80px;
+      font-size: 24px;
+    }
+
+    .fac__panel {
+      gap: 24px;
+      padding: 0 0 32px;
+    }
+
+    .fac__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .fac__box {
+      aspect-ratio: 1 / 1;
+    }
+
+    .fac__address {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-facility]').forEach((facility) => {
+    const buttons = facility.querySelectorAll<HTMLButtonElement>('[data-view]');
+    const panes = facility.querySelectorAll<HTMLElement>('[data-pane]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        panes.forEach((pane) => {
+          pane.hidden = pane.dataset.pane !== view;
+        });
+      });
+    });
+  });
+</script>

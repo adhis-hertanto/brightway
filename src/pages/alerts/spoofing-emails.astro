@@ -1,0 +1,62 @@
+---
+/* Scammer alert (spoofing emails): artboards "AlertEmails" (1440) and "AlertEmailsMobile" (390) */
+import AlertPage from '../../components/info/AlertPage.astro';
+---
+
+<AlertPage
+  title="Brightway Scammer alert"
+  current="emails"
+  heading="Beware of spoofing emails from unscrupulous entities"
+  lede="Dear Esteemed Business Partners and Clients, there has been an upsurge of spoofing emails with malicious intentions."
+>
+  <p>Last updated: Thu, 20 Aug 2020 at 1:15 PM</p>
+  <p>Dear Esteemed Business Partners and Clients,</p>
+  <p>Please be informed that we will never change our bank details via email. There has been an upsurge of spoofing emails from unscrupulous entities with malicious intentions. This is spreading like wildfire across the market, affecting other glove manufacturers and distributors of late.</p>
+  <h2>We have identified examples of fraudsters operating via email from the following origins:</h2>
+  <h3>@bightway919.com</h3>
+  <ul>
+    <li>Emails from this domain <strong>do not originate from us</strong>, as they come from BIGHTWAY and not BRIGHTWAY.</li>
+    <li>The domain BIGHTWAY is <strong>missing</strong> the letter R.</li>
+    <li><strong>This is a fraudulent email.</strong> Do not reply or respond to it if received. <strong>PLEASE TAKE NO ACTION and inform us immediately.</strong></li>
+  </ul>
+  <h3>@bightway9l9.com</h3>
+  <ul>
+    <li>Emails from this domain <strong>do not originate from us</strong>, as they come from BRIGHTWAY9l9.com and not BRIGHTWAY919.com.</li>
+    <li>The domain BRIGHTWAY9l9 is missing the number 1. The 1 in 919 has been maliciously replaced with a lowercase L (l).</li>
+    <li><strong>This is a fraudulent email.</strong> Do not reply or respond to it if received. <strong>PLEASE TAKE NO ACTION and inform us immediately.</strong></li>
+  </ul>
+  <h2>Additional Notes</h2>
+  <p>Apart from the above, please also check the language used for any signs of abnormality. This may include a change in the telephone number listed in the sign-off area and other details that need to be scrutinised, especially those relating to payment matters.</p>
+  <p>We understand that commercial fraud and spam emails are on the rise and, as such, we wish to advise you that Brightway Holdings' bank account details remain as previously given to you.</p>
+  <ul>
+    <li>Please continue to channel your payments to the same account that you have used for your successful payments in the past.</li>
+    <li>Please forward this message to ALL relevant finance personnel within your organisation, as you deem fit, so that they are informed of this matter.</li>
+  </ul>
+  <p>If at all (and it is very unlikely) we decide to change our banking details, you will receive a personal VOICE telephone call from our Group Managing Director, Dr Baskaran, or our CFO, Madam Ramola Baskaran, ONLY. Even then, please verify the authenticity of this call by calling us back on the phone numbers you have on record for us before making any payments.</p>
+  <p>Another matter that has surfaced and is rampant is that some parties are using email spoofing to send emails that look like they are from Theva, Veni, myself or even Dr Baskaran, telling you we are changing bank details. These email addresses can easily be mistaken for ours, so please take no action. Please consult your IT support on further steps and call us immediately.</p>
+  <p>Should you require further clarification, please do not hesitate to call us directly on +603 3343 1007 or +603 3343 1094 for confirmation. You may speak to Ms Divya, Madam Ramola or Dr Baskaran. If you need any further information or clarification on the above, please let us know. Please confirm receipt of this notification by return email to Dr Baskaran and Divya.</p>
+  <p>Best regards,<br />THE MANAGEMENT OF BRIGHTWAY HOLDINGS SDN. BHD., LAGLOVE (M) SDN. BHD., BIOPRO (M) SDN. BHD.</p>
+</AlertPage>
+
+<style>
+  h2 {
+    margin: 48px 0 0;
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    margin: 24px 0 0;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  @media (max-width: 640px) {
+    h2 {
+      font-size: 24px;
+    }
+  }
+</style>
