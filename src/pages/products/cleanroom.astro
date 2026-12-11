@@ -1,0 +1,33 @@
+---
+/* Artboards "Cleanroom" (1440) and "CleanroomMobile" (390) */
+import ProductPage from '../../components/product/ProductPage.astro';
+import view1 from '../../assets/products/card-cleanroom.jpg';
+import view2 from '../../assets/products/cleanroom-a.jpg';
+import view3 from '../../assets/products/cleanroom-b.jpg';
+import view4 from '../../assets/products/cleanroom-c.jpg';
+
+const product = {
+  pageTitle: 'Brightway Cleanroom Gloves',
+  product: 'cleanroom' as const,
+  title: 'Cleanroom Gloves',
+  intro:
+    'We take pride in our capability of processing latex and nitrile gloves to Class 100 and Class 10. Our cleanroom gloves come in both nitrile and latex and are standards-compliant.',
+  facts: [
+    { label: 'Sizes', value: '4S to 4XL' },
+    { label: 'Weight', value: '3.5 grams to 23 grams' }
+  ],
+  gallery: [view1, view2, view3, view4],
+  specs: [
+    {
+      title: 'Categories',
+      text: 'Smooth Nitrile, Smooth Latex, Tacky Nitrile, Tacky Latex, High Tack Nitrile'
+    },
+    { title: 'Sizes', text: '4S to 4XL' },
+    { title: 'Length', text: '240mm, 300mm, 400mm, 480mm and 600mm' },
+    { title: 'Weight', text: '3.5 grams to 23 grams' },
+    { title: 'Standards', text: 'Class 1000, Class 100 Compatible, Class 100 and Class 10' }
+  ]
+};
+---
+
+<ProductPage {...product} />

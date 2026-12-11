@@ -1,0 +1,566 @@
+---
+/**
+ * Shared product page template.
+ * Artboards: Nitrile / NitrileMobile, Latex / LatexMobile, Cleanroom / CleanroomMobile, Neoprene / NeopreneMobile.
+ * Each page in src/pages/products passes one data object (see Props).
+ */
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { routes, url } from '../../lib/site';
+
+import cardNitrile from '../../assets/products/card-nitrile.jpg';
+import cardLatex from '../../assets/products/card-latex.jpg';
+import cardCleanroom from '../../assets/products/card-cleanroom.jpg';
+import cardNeoprene from '../../assets/products/card-neoprene.jpg';
+
+type Key = 'nitrile' | 'latex' | 'cleanroom' | 'neoprene';
+
+interface Props {
+  /** Page <title> from the artboard. */
+  pageTitle: string;
+  product: Key;
+  /** Product name, also used in the gallery alt text ("<title>, view N"). */
+  title: string;
+  intro: string;
+  /** Boxes under the intro (Sizes, Weight). */
+  facts: { label: string; value: string }[];
+  /** Gallery images, in order. */
+  gallery: ImageMetadata[];
+  /** Accordion items. The first one is open by default (artboard initial state). */
+  specs: { title: string; text: string; open?: boolean }[];
+}
+
+const { pageTitle, product, title, intro, facts, gallery, specs } = Astro.props;
+
+/** Cards in the "Our Products" row. The current product is left out. */
+const catalog: { key: Key; title: string; text: string; img: ImageMetadata }[] = [
+  {
+    key: 'nitrile',
+    title: 'Nitrile Gloves',
+    text: 'Our durable gloves give you excellent barrier protection and unmatched quality.',
+    img: cardNitrile
+  },
+  {
+    key: 'latex',
+    title: 'Latex Gloves',
+    text: 'Our latex gloves provide high tensile strength and elongation for maximum tear resistance.',
+    img: cardLatex
+  },
+  {
+    key: 'cleanroom',
+    title: 'Cleanroom Gloves',
+    text: 'We take pride in our capability of processing latex and nitrile gloves to Class 100 and Class 10.',
+    img: cardCleanroom
+  },
+  {
+    key: 'neoprene',
+    title: 'Neoprene Gloves',
+    text: 'Our neoprene gloves give you excellent barrier protection and unmatched quality.',
+    img: cardNeoprene
+  }
+];
+const others = catalog.filter((c) => c.key !== product);
+---
+
+<BaseLayout title={pageTitle} headerMode="product" section="products" product={product}>
+  <main class="product" data-hero>
+    <div class="gallery" data-gallery data-alt={`${title}, view `}>
+      {
+        gallery.map((img, i) => (
+          <div class="gallery__slide" data-slide data-current={i === 0 ? '' : undefined}>
+            <Img
+              src={img}
+              alt={i === 0 ? `${title}, view ${i + 1}` : ''}
+              class="gallery__img"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              sizes="(max-width: 1119px) 100vw, 50vw"
+              widths={[480, 800, 1200, 1600]}
+            />
+          </div>
+        ))
+      }
+      <div class="gallery__shade"></div>
+      <div class="gallery__bar">
+        <div class="gallery__thumbs">
+          {
+            gallery.map((img, i) => (
+              <button type="button" class="thumb" data-thumb aria-label={`Show view ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <Img src={img} alt="" class="thumb__img" sizes="72px" widths={[144, 216]} />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="detail">
+      <div class="intro">
+        <div class="intro__main">
+          <span class="label chip">Products</span>
+          <h1 class="display intro__title">{title}</h1>
+          <p class="intro__text">{intro}</p>
+          <div class="facts">
+            {
+              facts.map((f) => (
+                <div class="fact">
+                  <div class="label fact__label">{f.label}</div>
+                  <div class="fact__value">{f.value}</div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <a class="contact" href={url(routes.contact)}>
+          <span>Contact Us</span>
+          <span class="contact__arrow"><Icon name="arrow" /></span>
+        </a>
+      </div>
+
+      <section class="specs" aria-labelledby="specs">
+        <h2 id="specs" class="display specs__title">Product Specifications</h2>
+        <div class="acc">
+          {
+            specs.map((s, i) => (
+              <div class="acc__item">
+                <h3 class="acc__head">
+                  <button
+                    type="button"
+                    class="acc__btn"
+                    data-disclosure
+                    aria-expanded={s.open ?? i === 0 ? 'true' : 'false'}
+                    aria-controls={`spec-${i}`}
+                  >
+                    <span>{s.title}</span>
+                    <Icon name="plus" class="disclosure-icon" size={24} strokeWidth={1.6} />
+                  </button>
+                </h3>
+                <div class="acc__panel" id={`spec-${i}`} hidden={!(s.open ?? i === 0)}>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="related">
+    <h2 class="display related__title">Our Products</h2>
+    <div class="related__grid">
+      {
+        others.map((o) => (
+          <a class="rcard" href={url(routes[o.key])}>
+            <Img src={o.img} alt={o.title} class="rcard__img" sizes="(max-width: 640px) 78vw, 33vw" widths={[480, 800, 1200]} />
+            <span class="rcard__row">
+              <span class="rcard__text">
+                <span class="rcard__title">{o.title}</span>
+                <span class="rcard__desc">{o.text}</span>
+              </span>
+              <Icon name="arrow" />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  /** Gallery: thumbnails swap the visible image instantly (no transition). */
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const slides = Array.from(gallery.querySelectorAll<HTMLElement>('[data-slide]'));
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-thumb]'));
+    const altBase = gallery.dataset.alt ?? '';
+    thumbs.forEach((thumb, n) => {
+      thumb.addEventListener('click', () => {
+        slides.forEach((slide, i) => {
+          const on = i === n;
+          if (on) slide.setAttribute('data-current', '');
+          else slide.removeAttribute('data-current');
+          const img = slide.querySelector('img');
+          if (img) img.alt = on ? `${altBase}${i + 1}` : '';
+        });
+        thumbs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === n)));
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Desktop artboard (1440) */
+  .product {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .gallery {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 620px;
+    max-height: 1200px;
+    align-self: flex-start;
+    flex: 1 1 560px;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--primary-950);
+  }
+
+  .gallery__slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .gallery__slide:not([data-current]) {
+    visibility: hidden;
+  }
+
+  .gallery :global(.gallery__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+
+  .gallery__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 11, 0.4) 0%, rgba(10, 10, 11, 0) 18%, rgba(10, 10, 11, 0) 72%, rgba(10, 10, 11, 0.55) 100%);
+  }
+
+  /* Artboard `lift` at scroll 0 with the alert bar shown: 32 + 32 = 64px (static, see report) */
+  .gallery__bar {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    color: var(--white);
+  }
+
+  .gallery__thumbs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .thumb {
+    width: 72px;
+    height: 90px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: var(--primary-950);
+    cursor: pointer;
+  }
+
+  .thumb[aria-pressed='true'] {
+    border-color: var(--white);
+  }
+
+  .thumb :global(.thumb__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail {
+    flex: 1 1 560px;
+    min-width: 0;
+  }
+
+  .intro {
+    box-sizing: border-box;
+    min-height: 100vh;
+    max-height: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 160px 32px 64px 64px;
+  }
+
+  .intro__main {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .chip {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--primary-50);
+    color: var(--ink);
+  }
+
+  .intro__title {
+    color: var(--ink);
+    font-size: clamp(44px, 5.4vw, 80px);
+  }
+
+  .intro__text {
+    max-width: 560px;
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fact {
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+  }
+
+  .fact__label {
+    margin-bottom: 4px;
+  }
+
+  .fact__value {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .contact,
+  .contact:hover {
+    color: var(--white);
+  }
+
+  .contact {
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--primary-700);
+    text-decoration: none;
+    font-size: 22px;
+  }
+
+  .contact__arrow {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .specs {
+    padding: 96px 32px 96px 64px;
+  }
+
+  .specs__title {
+    margin-bottom: 48px;
+    color: var(--ink);
+    font-size: clamp(32px, 3.4vw, 48px);
+  }
+
+  .acc {
+    border-top: 1px solid var(--line);
+  }
+
+  .acc__item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .acc__head {
+    font-weight: 300;
+  }
+
+  .acc__btn {
+    width: 100%;
+    min-height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .acc__panel {
+    padding: 0 0 32px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .related {
+    padding: 96px 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .related__title {
+    margin-bottom: 48px;
+    color: var(--ink);
+    font-size: clamp(44px, 6vw, 88px);
+  }
+
+  .related__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .rcard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .rcard :global(.rcard__img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 60%;
+    border-radius: 8px;
+  }
+
+  /* The artboard arrow is a shrinkable flex item (it narrows next to long text); keep that */
+  .rcard__row :global(.icon) {
+    flex-shrink: 1;
+  }
+
+  .rcard__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .rcard__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rcard__title {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.015em;
+  }
+
+  .rcard__desc {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--body);
+  }
+
+  /* Artboard breakpoint where the gallery stops being sticky and stacks above the details */
+  @media (max-width: 1119px) {
+    .gallery {
+      position: relative;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 4 / 5;
+    }
+
+    .intro {
+      min-height: 720px;
+    }
+  }
+
+  /* Mobile artboard (390) */
+  @media (max-width: 640px) {
+    .gallery {
+      height: 480px;
+      aspect-ratio: auto;
+    }
+
+    .gallery__bar {
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .thumb {
+      width: 52px;
+      height: 64px;
+    }
+
+    .intro {
+      min-height: 0;
+      max-height: none;
+      padding: 32px 16px;
+    }
+
+    .intro__title {
+      font-size: 44px;
+    }
+
+    .intro__text {
+      font-size: 17px;
+      line-height: 26px;
+    }
+
+    .contact {
+      min-height: 104px;
+    }
+
+    .specs {
+      padding: 48px 16px;
+    }
+
+    .specs__title {
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+
+    .acc__btn {
+      min-height: 72px;
+    }
+
+    .acc__panel {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .related {
+      padding: 56px 16px;
+    }
+
+    .related__title {
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+
+    .related__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      overflow-x: auto;
+      gap: 12px;
+    }
+
+    .rcard__title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+</style>
