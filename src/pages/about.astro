@@ -103,13 +103,23 @@ const facilities = [
         </div>
       </div>
       <div class="gallery">
-        {
-          gallery.map((g) => (
-            <div class="gallery__item">
-              <Img src={g.src} alt={g.alt} class="gallery__img" style={`object-position: ${g.pos}`} sizes="(max-width: 640px) 82vw, 33vw" />
-            </div>
-          ))
-        }
+        <div class="gallery__track">
+          {
+            gallery.map((g) => (
+              <div class="gallery__item">
+                <Img src={g.src} alt={g.alt} class="gallery__img" style={`object-position: ${g.pos}`} sizes="(max-width: 640px) 82vw, 33vw" />
+              </div>
+            ))
+          }
+          {/* A second, hidden-from-screen-readers copy so the mobile strip can loop without a gap */}
+          {
+            gallery.map((g) => (
+              <div class="gallery__item gallery__item--copy" aria-hidden="true" data-no-reveal>
+                <Img src={g.src} alt="" class="gallery__img" style={`object-position: ${g.pos}`} sizes="82vw" loading="eager" />
+              </div>
+            ))
+          }
+        </div>
       </div>
     </section>
 
@@ -190,6 +200,15 @@ const facilities = [
     margin-top: calc(72 * var(--u));
   }
 
+  /* Desktop: the three images sit in the grid; the copies are only for the mobile loop */
+  .gallery__track {
+    display: contents;
+  }
+
+  .gallery__item--copy {
+    display: none;
+  }
+
   .gallery :global(.gallery__img) {
     width: 100%;
     height: auto;
@@ -235,7 +254,7 @@ const facilities = [
 
     .stats {
       grid-template-columns: auto 1fr;
-      gap: calc(24 * var(--u));
+      gap: calc(40 * var(--u));
       margin-top: calc(40 * var(--u));
     }
 
@@ -247,16 +266,41 @@ const facilities = [
       font-size: calc(28 * var(--u));
     }
 
+    /* Swipeable strip (also what visitors who ask for reduced motion get) */
     .gallery {
-      display: flex;
+      display: block;
       overflow-x: auto;
-      gap: calc(12 * var(--u));
       margin-top: calc(40 * var(--u));
     }
 
+    .gallery__track {
+      display: flex;
+      width: max-content;
+    }
+
     .gallery__item {
-      flex: 0 0 82%;
-      width: 82%;
+      flex: 0 0 auto;
+      width: calc((100vw - calc(32 * var(--u))) * 0.82);
+      margin-right: calc(12 * var(--u));
+    }
+
+    /* With motion: an endless loop. The track holds the images twice and slides by exactly
+       one set, so the end joins the start seamlessly. Paused while touched or hovered. */
+    :global(.motion) .gallery {
+      overflow: hidden;
+    }
+
+    :global(.motion) .gallery__item--copy {
+      display: block;
+    }
+
+    :global(.motion) .gallery__track {
+      animation: about-loop 36s linear infinite;
+    }
+
+    :global(.motion) .gallery:hover .gallery__track,
+    :global(.motion) .gallery:active .gallery__track {
+      animation-play-state: paused;
     }
 
     .facilities {
@@ -274,6 +318,12 @@ const facilities = [
     .facilities__lede {
       font-size: calc(17 * var(--u));
       line-height: calc(26 * var(--u));
+    }
+  }
+
+  @keyframes about-loop {
+    to {
+      transform: translateX(-50%);
     }
   }
 </style>
