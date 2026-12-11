@@ -63,6 +63,8 @@ const rendered = await Promise.all(
 </div>
 
 <script>
+  import { setOpen } from '../../scripts/disclosure';
+
   // One section open at a time, as in the design. Runs before the shared toggle (capture phase).
   document.querySelectorAll<HTMLElement>('[data-policy-accordion]').forEach((group) => {
     group.addEventListener(
@@ -70,11 +72,9 @@ const rendered = await Promise.all(
       (event) => {
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-disclosure]');
         if (!button || button.getAttribute('aria-expanded') === 'true') return;
-        group.querySelectorAll<HTMLButtonElement>('button[data-disclosure][aria-expanded="true"]').forEach((other) => {
-          other.setAttribute('aria-expanded', 'false');
-          const panel = document.getElementById(other.getAttribute('aria-controls') ?? '');
-          if (panel) panel.hidden = true;
-        });
+        group
+          .querySelectorAll<HTMLButtonElement>('button[data-disclosure][aria-expanded="true"]')
+          .forEach((other) => setOpen(other, false));
       },
       true
     );

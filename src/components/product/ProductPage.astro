@@ -112,7 +112,7 @@ const others = catalog.filter((c) => c.key !== product);
             }
           </div>
         </div>
-        <a class="contact" href={url(routes.contact)}>
+        <a class="contact fx-fill" href={url(routes.contact)}>
           <span>Contact Us</span>
           <span class="contact__arrow"><Icon name="arrow" /></span>
         </a>
@@ -169,21 +169,47 @@ const others = catalog.filter((c) => c.key !== product);
 </BaseLayout>
 
 <script>
-  /** Gallery: thumbnails swap the visible image instantly (no transition). */
+  import { maskIn } from '../../scripts/motion';
+
+  /** Gallery: thumbnails swap the visible image with a mask slide (instant with reduced motion). */
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
     const slides = Array.from(gallery.querySelectorAll<HTMLElement>('[data-slide]'));
     const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-thumb]'));
     const altBase = gallery.dataset.alt ?? '';
+    let current = 0;
+    let running: Animation | null = null;
+
     thumbs.forEach((thumb, n) => {
-      thumb.addEventListener('click', () => {
-        slides.forEach((slide, i) => {
-          const on = i === n;
-          if (on) slide.setAttribute('data-current', '');
-          else slide.removeAttribute('data-current');
-          const img = slide.querySelector('img');
-          if (img) img.alt = on ? `${altBase}${i + 1}` : '';
-        });
+      thumb.addEventListener('click', async () => {
+        if (n === current) return;
+        running?.finish();
+        const from = n > current ? 'right' : 'left';
+        const prev = slides[current];
+        const next = slides[n];
+        current = n;
+
         thumbs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === n)));
+        slides.forEach((slide, i) => {
+          const img = slide.querySelector('img');
+          if (img) img.alt = i === n ? `${altBase}${i + 1}` : '';
+        });
+
+        await next.querySelector('img')?.decode().catch(() => undefined);
+        if (current !== n) return;
+
+        slides.forEach((slide) => slide.removeAttribute('data-prev'));
+        prev.setAttribute('data-prev', '');
+        prev.removeAttribute('data-current');
+        next.setAttribute('data-current', '');
+
+        const animation = maskIn(next, from);
+        running = animation;
+        const done = () => {
+          prev.removeAttribute('data-prev');
+          if (running === animation) running = null;
+        };
+        if (animation) animation.onfinish = done;
+        else done();
       });
     });
   });
@@ -202,7 +228,6 @@ const others = catalog.filter((c) => c.key !== product);
     top: 0;
     height: 100vh;
     min-height: calc(620 * var(--u));
-    max-height: calc(1200 * var(--u));
     align-self: flex-start;
     flex: 1 1 calc(560 * var(--u));
     min-width: 0;
@@ -215,8 +240,21 @@ const others = catalog.filter((c) => c.key !== product);
     inset: 0;
   }
 
-  .gallery__slide:not([data-current]) {
+  .gallery__slide:not([data-current]):not([data-prev]) {
     visibility: hidden;
+  }
+
+  .gallery__slide[data-prev] {
+    z-index: 1;
+  }
+
+  .gallery__slide[data-current] {
+    z-index: 2;
+  }
+
+  .gallery__shade,
+  .gallery__bar {
+    z-index: 3;
   }
 
   .gallery :global(.gallery__img) {
@@ -475,10 +513,10 @@ const others = catalog.filter((c) => c.key !== product);
   @media (max-width: 1119px) {
     .gallery {
       position: relative;
-      height: auto;
-      min-height: 0;
+      height: 100vh;
+      height: 100svh;
+      min-height: calc(560 * var(--u));
       max-height: none;
-      aspect-ratio: 4 / 5;
     }
 
     .intro {
@@ -489,8 +527,7 @@ const others = catalog.filter((c) => c.key !== product);
   /* Mobile artboard (390) */
   @media (max-width: 640px) {
     .gallery {
-      height: calc(480 * var(--u));
-      aspect-ratio: auto;
+      min-height: calc(480 * var(--u));
     }
 
     .gallery__bar {

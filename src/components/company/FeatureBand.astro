@@ -27,7 +27,7 @@ const { image, alt, label, title, text, href } = Astro.props;
       </div>
       <div class="band__aside">
         <p class="band__text">{text}</p>
-        <a class="band__link" href={href}>
+        <a class="band__link fx-fill" style="--fill-hover: var(--primary-100)" href={href}>
           <span>Learn more</span>
           <Icon name="arrow" />
         </a>

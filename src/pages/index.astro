@@ -60,22 +60,25 @@ const products = [
 
 <BaseLayout title="Brightway Home" section="home" headerMode="overlay">
   <main>
-    <section class="hero" data-hero>
-      <Img
-        src={hero}
-        mobileSrc={heroMobile}
-        alt="Gloved hands placing a vial into a tray in a laboratory"
-        class="fill-img hero__img"
-        loading="eager"
-      />
-      <div class="hero__shade"></div>
-      <div class="hero__content">
+    <section class="hero" data-hero data-parallax>
+      <div class="hero__media" data-parallax-media>
+        <Img
+          src={hero}
+          mobileSrc={heroMobile}
+          alt="Gloved hands placing a vial into a tray in a laboratory"
+          class="fill-img hero__img"
+          loading="eager"
+        />
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__dim" data-parallax-dim></div>
+      <div class="hero__content" data-parallax-content>
         <h1 class="display hero__title">Gloves made to your specification</h1>
         <div class="hero__row">
           <p class="hero__text">
             A culture of hardworking, loyal and enthusiastic staff has collectively allowed us to grow sustainably over the years and consistently achieve greater heights.
           </p>
-          <a class="hero__cta" href={url(routes.contact)}>
+          <a class="hero__cta fx-fill" href={url(routes.contact)}>
             <span>Contact Us</span>
             <span class="arrow-row"><Icon name="arrow" /></span>
           </a>
@@ -152,7 +155,7 @@ const products = [
           <p class="about__text">
             Incorporated in 1988, Brightway Holdings produces a full range of natural and synthetic gloves and markets them globally for medical, industrial and cleanroom applications. Brightway, which commenced its manufacturing operations with 4 production lines in 1991, is located at Batu Belah, Klang, close to Port Klang.
           </p>
-          <a class="btn-row btn-row--primary about__btn" href={url(routes.about)}>
+          <a class="btn-row btn-row--primary about__btn fx-fill" href={url(routes.about)}>
             <span>Learn more</span>
             <Icon name="arrow" />
           </a>
@@ -173,7 +176,7 @@ const products = [
             <p class="certs__text">
               Brightway's quality standards, management systems and exemplary regulatory compliance all contribute to the global success of the company. Our manufacturing plants and the entire manufacturing process are subject to the most stringent quality tests and are regularly checked.
             </p>
-            <a class="btn-row btn-row--white" href={url(routes.certifications)}>
+            <a class="btn-row btn-row--white fx-fill" style="--fill-hover: var(--primary-100)" href={url(routes.certifications)}>
               <span>Learn more</span>
               <Icon name="arrow" />
             </a>
@@ -187,14 +190,14 @@ const products = [
         <h2 class="display together__title">Interested in working together?</h2>
       </div>
       <div class="together__cards">
-        <a class="tcard tcard--blue" href={url(routes.contact)}>
+        <a class="tcard tcard--blue fx-fill" href={url(routes.contact)}>
           <span class="tcard__lead">We'd love to talk about how we can work together. Reach out to us and we'll be in touch shortly.</span>
           <span class="tcard__action">
             <span>Contact Us</span>
             <span class="arrow-row"><Icon name="arrow" /></span>
           </span>
         </a>
-        <a class="tcard tcard--pale" href={url(brochurePath)} target="_blank" rel="noopener">
+        <a class="tcard tcard--pale fx-fill" style="--fill-hover: var(--primary-200)" href={url(brochurePath)} target="_blank" rel="noopener">
           <span class="tcard__copy">
             <span class="tcard__title">Download Brochure</span>
             <span class="tcard__text">Interested in learning more about us? Download our company brochure here.</span>
@@ -213,7 +216,9 @@ const products = [
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    height: calc(780 * var(--u));
+    height: 100vh;
+    height: 100svh;
+    min-height: calc(640 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -683,7 +688,7 @@ const products = [
   /* ---------- Mobile (HomeMobile, 390px) ---------- */
   @media (max-width: 640px) {
     .hero {
-      height: calc(680 * var(--u));
+      min-height: calc(600 * var(--u));
     }
 
     .hero :global(.hero__img) {

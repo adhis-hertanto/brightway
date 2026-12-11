@@ -24,20 +24,23 @@ interface Props {
 const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobile, shade } = Astro.props;
 ---
 
-<section class="hero" data-hero>
-  <Img
-    src={image}
-    alt={alt}
-    class="fill-img"
-    style={`object-position: ${position}${imageStyle ? `; ${imageStyle}` : ''}`}
-    loading="eager"
-  />
-  <div class:list={['hero__shade', `hero__shade--${shade}`]}></div>
-  <div class="hero__content">
+<section class="hero" data-hero data-parallax>
+  <div class="hero__media" data-parallax-media>
+    <Img
+      src={image}
+      alt={alt}
+      class="fill-img"
+      style={`object-position: ${position}${imageStyle ? `; ${imageStyle}` : ''}`}
+      loading="eager"
+    />
+    <div class:list={['hero__shade', `hero__shade--${shade}`]}></div>
+  </div>
+  <div class="hero__dim" data-parallax-dim></div>
+  <div class="hero__content" data-parallax-content>
     <h1 class="display hero__title" style={`--title-mobile: calc(${titleMobile} * var(--u))`}>{title}</h1>
     <div class="hero__row">
       <p class="hero__text">{text}</p>
-      <a class="hero__cta" href={url(routes.contact)}>
+      <a class="hero__cta fx-fill" href={url(routes.contact)}>
         <span>Contact Us</span>
         <span class="arrow-row"><Icon name="arrow" /></span>
       </a>
@@ -48,7 +51,9 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
 <style>
   .hero {
     position: relative;
-    height: calc(780 * var(--u));
+    height: 100vh;
+    height: 100svh;
+    min-height: calc(640 * var(--u));
     overflow: hidden;
     background: var(--primary-950);
     color: var(--white);
@@ -127,7 +132,7 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
 
   @media (max-width: 640px) {
     .hero {
-      height: calc(720 * var(--u));
+      min-height: calc(600 * var(--u));
     }
 
     .hero__shade--about,

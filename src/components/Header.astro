@@ -72,7 +72,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     </nav>
 
     <div class="site-header__end">
-      <a class="cta" href={url(routes.contact)}>Contact Us</a>
+      <a class="cta fx-fill" href={url(routes.contact)}>Contact Us</a>
       <button
         class="burger"
         type="button"
@@ -108,7 +108,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
     <a class="mmenu__link" href={url(routes.certifications)} aria-current={cur(section === 'certifications')}>
       Certifications{section === 'certifications' && <span class="mmenu__dot" aria-hidden="true"></span>}
     </a>
-    <a class="mmenu__cta" href={url(routes.contact)}>
+    <a class="mmenu__cta fx-fill" href={url(routes.contact)}>
       <span>Contact Us</span>
       <span class="mmenu__cta-arrow"><Icon name="arrow" /></span>
     </a>

@@ -58,6 +58,20 @@ When adding styles, write `calc(24 * var(--u))` instead of `24px`.
 Layout breakpoints: the header switches to the mobile menu at 900px and below, and page content switches to
 the mobile artboard layout at 640px and below.
 
+## Motion
+
+All motion lives in `src/scripts/motion.ts`, `src/scripts/disclosure.ts` and the Motion block at the end of `src/styles/global.css`. It is switched off entirely when the visitor's system asks for reduced motion.
+
+| Effect | Where | How |
+| --- | --- | --- |
+| Appear on scroll | Text, buttons and images in `main` and the footer | Tagged automatically with `data-reveal`. Add `data-no-reveal` to an element to leave it and its children out. |
+| Hero parallax | Home, About and Certifications heroes | `data-parallax` on the section, with `data-parallax-media`, `data-parallax-content` and `data-parallax-dim` inside it. |
+| Accordions | Every `button[data-disclosure]` | The panel height animates open and closed. |
+| Mask slide | Product gallery thumbnails, Map / Photo switch | `maskIn()` from `motion.ts`. |
+| Button hover | Filled buttons with the `fx-fill` class | A darker fill slides across. Set `--fill-hover` to change its colour. |
+
+Heroes are the full height of the viewport (`100svh`), with a minimum height so the content always fits.
+
 ## Still to decide
 
 - **Contact form:** where submissions go, the success and error messages, and the error state design.

@@ -62,7 +62,7 @@ const panelId = `${id}-panel`;
             <span class="fac__address">{address}</span>
             {directions && (
               <a
-                class="fac__directions"
+                class="fac__directions fx-fill"
                 href={`https://www.google.com/maps/search/?api=1&query=${query}`}
                 target="_blank"
                 rel="noopener"
@@ -244,16 +244,42 @@ const panelId = `${id}-panel`;
 </style>
 
 <script>
+  import { maskIn } from '../../scripts/motion';
+
+  /** Map / Photo switch: the chosen view slides in over the other with a mask. */
   document.querySelectorAll<HTMLElement>('[data-facility]').forEach((facility) => {
-    const buttons = facility.querySelectorAll<HTMLButtonElement>('[data-view]');
-    const panes = facility.querySelectorAll<HTMLElement>('[data-pane]');
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
+    const buttons = Array.from(facility.querySelectorAll<HTMLButtonElement>('[data-view]'));
+    const boxPanes = Array.from(facility.querySelectorAll<HTMLElement>('.fac__box [data-pane]'));
+    const captions = Array.from(facility.querySelectorAll<HTMLElement>('[data-pane]')).filter((el) => !boxPanes.includes(el));
+    let running: Animation | null = null;
+
+    buttons.forEach((button, n) => {
+      button.addEventListener('click', async () => {
         const view = button.dataset.view;
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        running?.finish();
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        panes.forEach((pane) => {
-          pane.hidden = pane.dataset.pane !== view;
-        });
+        captions.forEach((el) => (el.hidden = el.dataset.pane !== view));
+
+        const next = boxPanes.find((pane) => pane.dataset.pane === view);
+        const prev = boxPanes.filter((pane) => pane !== next);
+        if (!next) return;
+        next.hidden = false;
+        next.style.zIndex = '2';
+        const img = next.querySelector('img');
+        if (img) {
+          img.loading = 'eager';
+          await img.decode().catch(() => undefined);
+        }
+        const animation = maskIn(next, n === 0 ? 'left' : 'right');
+        running = animation;
+        const done = () => {
+          next.style.removeProperty('z-index');
+          if (button.getAttribute('aria-pressed') === 'true') prev.forEach((pane) => (pane.hidden = true));
+          if (running === animation) running = null;
+        };
+        if (animation) animation.onfinish = done;
+        else done();
       });
     });
   });
