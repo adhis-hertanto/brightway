@@ -88,6 +88,7 @@ const others = catalog.filter((c) => c.key !== product);
             gallery.map((img, i) => (
               <button type="button" class="thumb" data-thumb aria-label={`Show view ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}>
                 <Img src={img} alt="" class="thumb__img" sizes="72px" widths={[144, 216]} />
+                <span class="thumb__progress" aria-hidden="true" />
               </button>
             ))
           }
@@ -173,9 +174,10 @@ const others = catalog.filter((c) => c.key !== product);
 
   /**
    * Gallery: thumbnails swap the visible image with a mask slide (instant with reduced motion).
-   * It also moves on to the next image every 5 seconds, looping. Autoplay pauses while the gallery is
+   * It also moves on to the next image every 5 seconds, looping, with a light tint rising over the
+   * current thumbnail to show the time left. Autoplay pauses (the tint freezes) while the gallery is
    * hovered or a thumbnail has keyboard focus, while it is off screen or the tab is hidden, and is off
-   * entirely with reduced motion. Choosing a thumbnail restarts the count.
+   * entirely with reduced motion. Choosing a thumbnail starts a fresh count on it.
    */
   const AUTOPLAY_MS = 5000;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -222,57 +224,76 @@ const others = catalog.filter((c) => c.key !== product);
       else done();
     };
 
-    /* ---------- Autoplay ---------- */
-    let timer: number | undefined;
+    /* ---------- Autoplay ----------
+       The progress tint on the current thumbnail is the timer: when its animation finishes, the
+       gallery moves on. Pausing freezes the tint where it is and resuming carries on from there. */
+    let progress: Animation | null = null;
     let hovered = false;
     let focused = false;
     let inView = true;
 
-    const canPlay = () =>
-      slides.length > 1 && !reducedMotion.matches && !hovered && !focused && inView && !document.hidden;
+    const shouldRun = () => !hovered && !focused && inView && !document.hidden;
 
-    const schedule = () => {
-      window.clearTimeout(timer);
-      if (!canPlay()) return;
-      timer = window.setTimeout(async () => {
-        if (!canPlay()) return;
+    const startProgress = () => {
+      progress?.cancel();
+      progress = null;
+      if (slides.length < 2 || reducedMotion.matches) return;
+      const bar = thumbs[current].querySelector<HTMLElement>('.thumb__progress');
+      if (!bar) return;
+      const anim = bar.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], {
+        duration: AUTOPLAY_MS,
+        easing: 'linear'
+      });
+      progress = anim;
+      anim.onfinish = async () => {
+        if (progress !== anim) return;
+        progress = null;
         await go((current + 1) % slides.length);
-        schedule();
-      }, AUTOPLAY_MS);
+        startProgress();
+      };
+      if (!shouldRun()) anim.pause();
+    };
+
+    const sync = () => {
+      if (!progress) return;
+      if (shouldRun()) progress.play();
+      else progress.pause();
     };
 
     thumbs.forEach((thumb, n) => {
-      thumb.addEventListener('click', () => {
-        go(n);
-        schedule();
+      thumb.addEventListener('click', async () => {
+        progress?.cancel();
+        progress = null;
+        await go(n);
+        startProgress();
       });
     });
 
     gallery.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;
       hovered = true;
-      window.clearTimeout(timer);
+      sync();
     });
     gallery.addEventListener('pointerleave', () => {
       hovered = false;
-      schedule();
+      sync();
     });
     gallery.addEventListener('focusin', (e) => {
       focused = (e.target as HTMLElement).matches(':focus-visible');
-      if (focused) window.clearTimeout(timer);
+      sync();
     });
     gallery.addEventListener('focusout', () => {
       focused = false;
-      schedule();
+      sync();
     });
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      schedule();
+      sync();
     }).observe(gallery);
-    document.addEventListener('visibilitychange', schedule);
-    reducedMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', startProgress);
 
-    schedule();
+    startProgress();
   });
 </script>
 
@@ -353,6 +374,7 @@ const others = catalog.filter((c) => c.key !== product);
   }
 
   .thumb {
+    position: relative;
     width: calc(72 * var(--u));
     height: calc(90 * var(--u));
     padding: 0;
@@ -372,6 +394,17 @@ const others = catalog.filter((c) => c.key !== product);
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Autoplay progress: a light tint rises from the bottom of the current thumbnail
+     until the next image is due (driven by the script) */
+  .thumb__progress {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scaleY(0);
+    transform-origin: center bottom;
+    pointer-events: none;
   }
 
   .detail {
