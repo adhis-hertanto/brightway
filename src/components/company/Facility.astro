@@ -14,14 +14,12 @@ interface Props {
   paragraphs: string[];
   /** URL-encoded Google Maps query, as used by the artboard's maps link. */
   query: string;
-  /** Address line shown beside the map (omitted when the artboard has no real address). */
-  address?: string;
   photo: ImageMetadata;
   photoAlt: string;
   open?: boolean;
 }
 
-const { id, name, paragraphs, query, address, photo, photoAlt, open = false } = Astro.props;
+const { id, name, paragraphs, query, photo, photoAlt, open = false } = Astro.props;
 const panelId = `${id}-panel`;
 ---
 
@@ -54,13 +52,6 @@ const panelId = `${id}-panel`;
         <button type="button" data-view="map" aria-pressed="true">Map</button>
         <button type="button" data-view="photo" aria-pressed="false">Photo</button>
       </div>
-      {
-        address && (
-          <div class="fac__where" data-pane="map">
-            <span class="fac__address">{address}</span>
-          </div>
-        )
-      }
     </div>
   </div>
 </div>
@@ -101,8 +92,7 @@ const panelId = `${id}-panel`;
   }
 
   .fac__panel[hidden],
-  .fac__pane[hidden],
-  .fac__where[hidden] {
+  .fac__pane[hidden] {
     display: none;
   }
 
@@ -172,20 +162,6 @@ const panelId = `${id}-panel`;
     background: var(--primary-50);
   }
 
-  .fac__where {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: calc(16 * var(--u));
-    color: var(--ink);
-  }
-
-  .fac__address {
-    max-width: calc(360 * var(--u));
-    font-size: calc(18 * var(--u));
-    line-height: calc(28 * var(--u));
-  }
-
   @media (max-width: 640px) {
     .fac__toggle {
       min-height: calc(80 * var(--u));
@@ -206,10 +182,6 @@ const panelId = `${id}-panel`;
       aspect-ratio: 1 / 1;
     }
 
-    .fac__address {
-      font-size: calc(16 * var(--u));
-      line-height: calc(24 * var(--u));
-    }
   }
 </style>
 
@@ -220,7 +192,6 @@ const panelId = `${id}-panel`;
   document.querySelectorAll<HTMLElement>('[data-facility]').forEach((facility) => {
     const buttons = Array.from(facility.querySelectorAll<HTMLButtonElement>('[data-view]'));
     const boxPanes = Array.from(facility.querySelectorAll<HTMLElement>('.fac__box [data-pane]'));
-    const captions = Array.from(facility.querySelectorAll<HTMLElement>('[data-pane]')).filter((el) => !boxPanes.includes(el));
     let running: Animation | null = null;
 
     buttons.forEach((button) => {
@@ -229,7 +200,6 @@ const panelId = `${id}-panel`;
         if (button.getAttribute('aria-pressed') === 'true') return;
         running?.finish();
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        captions.forEach((el) => (el.hidden = el.dataset.pane !== view));
 
         const next = boxPanes.find((pane) => pane.dataset.pane === view);
         const prev = boxPanes.filter((pane) => pane !== next);
