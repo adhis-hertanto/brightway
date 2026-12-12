@@ -174,7 +174,7 @@ const others = catalog.filter((c) => c.key !== product);
 
   /**
    * Gallery: thumbnails swap the visible image with a mask slide (instant with reduced motion).
-   * It also moves on to the next image every 5 seconds, looping, with a light tint rising over the
+   * It also moves on to the next image every 5 seconds, looping, with a light tint sliding left to right over the
    * current thumbnail to show the time left. Autoplay pauses (the tint freezes) while the gallery is
    * hovered or a thumbnail has keyboard focus, while it is off screen or the tab is hidden, and is off
    * entirely with reduced motion. Choosing a thumbnail starts a fresh count on it.
@@ -240,7 +240,7 @@ const others = catalog.filter((c) => c.key !== product);
       if (slides.length < 2 || reducedMotion.matches) return;
       const bar = thumbs[current].querySelector<HTMLElement>('.thumb__progress');
       if (!bar) return;
-      const anim = bar.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], {
+      const anim = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
         duration: AUTOPLAY_MS,
         easing: 'linear'
       });
@@ -396,14 +396,14 @@ const others = catalog.filter((c) => c.key !== product);
     object-fit: cover;
   }
 
-  /* Autoplay progress: a light tint rises from the bottom of the current thumbnail
+  /* Autoplay progress: a light tint slides from left to right across the current thumbnail
      until the next image is due (driven by the script) */
   .thumb__progress {
     position: absolute;
     inset: 0;
     background: rgba(255, 255, 255, 0.35);
-    transform: scaleY(0);
-    transform-origin: center bottom;
+    transform: scaleX(0);
+    transform-origin: left center;
     pointer-events: none;
   }
 
