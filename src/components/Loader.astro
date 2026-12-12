@@ -2,7 +2,7 @@
 /**
  * Splash loader, shown on the first page of a visit only.
  *
- * A dark panel with the logo and a count from 0 to 100 in the bottom corner. The count
+ * A dark panel with a large count from 0 to 100 in the bottom corner. The count
  * follows the page load (it holds below 100 until the page has loaded), then the panel
  * slides up to uncover the page and the appear-on-scroll animations start.
  *
@@ -10,11 +10,9 @@
  * only when motion is allowed and the loader has not been shown in this browser tab yet.
  * Without that class (reduced motion, scripts off, later pages) the loader never shows.
  */
-import logo from '../assets/logos/brightway-logo-light.png';
 ---
 
 <div class="loader" aria-hidden="true">
-  <img class="loader__logo" src={logo.src} width={logo.width} height={logo.height} alt="" />
   <span class="loader__count">0</span>
   <script is:inline>
     (() => {
@@ -85,49 +83,35 @@ import logo from '../assets/logos/brightway-logo-light.png';
     animation: loader-failsafe 0s 10s forwards;
   }
 
-  .loader__logo {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: calc(220 * var(--u));
-    height: auto;
-    transform: translate(-50%, -50%);
-    animation: loader-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
   .loader__count {
     position: absolute;
     right: calc(40 * var(--u));
     bottom: calc(32 * var(--u));
     font-family: var(--font-mono);
-    font-size: calc(96 * var(--u));
+    font-size: calc(240 * var(--u));
     font-weight: 400;
-    line-height: 1;
+    line-height: 0.8;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-    animation: loader-in 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: loader-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   @media (max-width: 640px) {
-    .loader__logo {
-      width: calc(180 * var(--u));
-    }
     .loader__count {
       right: calc(20 * var(--u));
       bottom: calc(24 * var(--u));
-      font-size: calc(72 * var(--u));
+      font-size: calc(140 * var(--u));
     }
   }
 
-  /* Exit: the logo and count lift away, then the panel slides up */
+  /* Exit: the count lifts away, then the panel slides up */
   html.loader-out .loader {
     transform: translateY(-100%);
     transition: transform 1s 0.15s cubic-bezier(0.77, 0, 0.175, 1);
   }
-  html.loader-out .loader__logo,
   html.loader-out .loader__count {
     opacity: 0;
-    translate: 0 calc(-24 * var(--u));
+    translate: 0 calc(-40 * var(--u));
     transition:
       opacity 0.4s ease,
       translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
