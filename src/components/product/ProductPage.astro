@@ -34,7 +34,7 @@ interface Props {
 
 const { pageTitle, product, title, intro, facts, gallery, specs } = Astro.props;
 
-/** Cards in the "Our Products" row. The current product is left out. */
+/** Cards in the "Explore Products" row, in catalogue order. */
 const catalog: { key: Key; title: string; text: string; img: ImageMetadata }[] = [
   {
     key: 'nitrile',
@@ -61,7 +61,10 @@ const catalog: { key: Key; title: string; text: string; img: ImageMetadata }[] =
     img: cardNeoprene
   }
 ];
-const others = catalog.filter((c) => c.key !== product);
+// The other three products, starting with the one after this page and wrapping round
+// (Nitrile: Latex, Cleanroom, Neoprene; Neoprene: Nitrile, Latex, Cleanroom)
+const at = catalog.findIndex((c) => c.key === product);
+const others = [...catalog.slice(at + 1), ...catalog.slice(0, at)];
 ---
 
 <BaseLayout title={pageTitle} headerMode="product" section="products" product={product}>
@@ -149,7 +152,7 @@ const others = catalog.filter((c) => c.key !== product);
   </main>
 
   <section class="related">
-    <h2 class="display related__title">Our Products</h2>
+    <h2 class="display related__title">Explore Products</h2>
     <div class="related__grid">
       {
         others.map((o) => (
