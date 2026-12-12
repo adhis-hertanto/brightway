@@ -597,7 +597,7 @@ const initialState = mode === 'solid' ? 'solid' : 'clear';
       const x = r.left + r.width / 2;
       const yy = Math.max(0, r.top + r.height / 2);
       for (const el of document.elementsFromPoint(x, yy)) {
-        if (header.contains(el)) continue;
+        if (header.contains(el) || el.closest('.loader')) continue;
         if (el instanceof HTMLIFrameElement) return 'light';
         if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement) return 'dark';
         const cs = getComputedStyle(el);

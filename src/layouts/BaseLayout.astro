@@ -3,7 +3,9 @@ import '../styles/global.css';
 import AlertBar from '../components/AlertBar.astro';
 import Header, { type NavSection } from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
 import { url } from '../lib/site';
+import monoFont from '../assets/fonts/GeistMono-Variable.ttf?url';
 
 interface Props {
   /** Page title, taken from the artboard. */
@@ -24,12 +26,21 @@ const { title, headerMode = 'overlay', section, product, alertCurrent = false } 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <!-- The loader count uses Geist Mono from the first frame -->
+    <link rel="preload" href={monoFont} as="font" type="font/ttf" crossorigin />
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // Splash loader on the first page of a visit only (see Loader.astro)
+        try {
+          if (!sessionStorage.getItem('bw-loader')) document.documentElement.classList.add('loader-on');
+        } catch (e) {}
+      }
     </script>
   </head>
   <body>
+    <Loader />
     <Header mode={headerMode} section={section} product={product}>
       <AlertBar current={alertCurrent} />
     </Header>

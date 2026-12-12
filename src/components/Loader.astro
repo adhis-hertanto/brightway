@@ -1,0 +1,149 @@
+---
+/**
+ * Splash loader, shown on the first page of a visit only.
+ *
+ * A dark panel with the logo and a count from 0 to 100 in the bottom corner. The count
+ * follows the page load (it holds below 100 until the page has loaded), then the panel
+ * slides up to uncover the page and the appear-on-scroll animations start.
+ *
+ * The inline script in BaseLayout's head adds `loader-on` to <html> before first paint,
+ * only when motion is allowed and the loader has not been shown in this browser tab yet.
+ * Without that class (reduced motion, scripts off, later pages) the loader never shows.
+ */
+import logo from '../assets/logos/brightway-logo-light.png';
+---
+
+<div class="loader" aria-hidden="true">
+  <img class="loader__logo" src={logo.src} width={logo.width} height={logo.height} alt="" />
+  <span class="loader__count">0</span>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const loader = document.currentScript && document.currentScript.parentElement;
+      if (!loader || !root.classList.contains('loader-on')) return;
+      const count = loader.querySelector('.loader__count');
+
+      const MIN = 1400; // long enough to read the count
+      const MAX = 7000; // never hold the page longer than this
+      const start = performance.now();
+      let loaded = document.readyState === 'complete';
+      window.addEventListener('load', () => (loaded = true), { once: true });
+
+      // No scrolling under the panel (overflow: hidden would make the page jump when the scrollbar returns)
+      const block = (e) => e.preventDefault();
+      const keys = (e) => {
+        if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+      };
+      window.addEventListener('wheel', block, { passive: false });
+      window.addEventListener('touchmove', block, { passive: false });
+      window.addEventListener('keydown', keys);
+
+      let shown = 0;
+      const tick = (now) => {
+        const t = now - start;
+        const done = (loaded && t >= MIN) || t >= MAX;
+        // Eases towards 90 while loading, then runs on to 100
+        const target = done ? 100 : 90 * (1 - Math.exp(-t / 900));
+        shown = Math.min(100, shown + Math.max(done ? 1 : 0.15, (target - shown) * 0.12));
+        count.textContent = String(Math.floor(shown));
+        if (shown < 100) requestAnimationFrame(tick);
+        else setTimeout(leave, 250);
+      };
+      requestAnimationFrame(tick);
+
+      function leave() {
+        window.removeEventListener('wheel', block);
+        window.removeEventListener('touchmove', block);
+        window.removeEventListener('keydown', keys);
+        root.classList.add('loader-out');
+        document.dispatchEvent(new Event('loader:out'));
+        try {
+          sessionStorage.setItem('bw-loader', '1');
+        } catch (e) {}
+        setTimeout(() => {
+          root.classList.remove('loader-on', 'loader-out');
+          loader.remove();
+        }, 1200);
+      }
+    })();
+  </script>
+</div>
+
+<style is:global>
+  .loader {
+    display: none;
+  }
+
+  html.loader-on .loader {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--primary-950);
+    color: var(--white);
+    /* Failsafe: if the script never runs, get out of the way after 10s */
+    animation: loader-failsafe 0s 10s forwards;
+  }
+
+  .loader__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(220 * var(--u));
+    height: auto;
+    transform: translate(-50%, -50%);
+    animation: loader-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .loader__count {
+    position: absolute;
+    right: calc(40 * var(--u));
+    bottom: calc(32 * var(--u));
+    font-family: var(--font-mono);
+    font-size: calc(96 * var(--u));
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    animation: loader-in 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (max-width: 640px) {
+    .loader__logo {
+      width: calc(180 * var(--u));
+    }
+    .loader__count {
+      right: calc(20 * var(--u));
+      bottom: calc(24 * var(--u));
+      font-size: calc(72 * var(--u));
+    }
+  }
+
+  /* Exit: the logo and count lift away, then the panel slides up */
+  html.loader-out .loader {
+    transform: translateY(-100%);
+    transition: transform 1s 0.15s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  html.loader-out .loader__logo,
+  html.loader-out .loader__count {
+    opacity: 0;
+    translate: 0 calc(-24 * var(--u));
+    transition:
+      opacity 0.4s ease,
+      translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes loader-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(24 * var(--u));
+    }
+  }
+
+  @keyframes loader-failsafe {
+    to {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+</style>

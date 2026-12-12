@@ -82,7 +82,14 @@ function setUpReveal() {
     { rootMargin: '0px 0px -8% 0px' }
   );
 
-  tagged.forEach((el) => observer.observe(el));
+  // On the first page of a visit, wait until the splash loader starts to leave
+  const start = () => tagged.forEach((el) => observer.observe(el));
+  const root = document.documentElement;
+  if (root.classList.contains('loader-on') && !root.classList.contains('loader-out')) {
+    document.addEventListener('loader:out', start, { once: true });
+  } else {
+    start();
+  }
 }
 
 /* ---------- 2. Hero parallax ---------- */
