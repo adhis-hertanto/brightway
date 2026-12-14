@@ -148,7 +148,8 @@ const { title, text, image, alt, position, imageStyle = '', titleMin, titleMobil
     }
 
     .hero__content {
-      padding: calc(112 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+      /* Heading starts a clear 48 units below the header (alert bar and nav), whatever their height */
+      padding: calc(var(--header-h, calc(100 * var(--u))) + 48 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
     }
 
     .hero__title {
